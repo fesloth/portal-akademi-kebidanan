@@ -171,7 +171,7 @@ kesehatan yang dilaksanakan oleh institusi.
 - Tema desain: Warm Terracotta.
 - Gaya desain: Modern, elegan, hangat, natural,
   humanis, dan profesional.
-- Font: Plus Jakarta Sans.
+- Font: Lora + Poppins
 - Komponen: Rounded card, ikon minimalis, foto
   kegiatan, dan navigasi yang sederhana.
 
