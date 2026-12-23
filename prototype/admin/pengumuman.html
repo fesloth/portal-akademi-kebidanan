@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Pengumuman — AKBIS Bina Sehat</title>
+  <meta name="description" content="Kelola Pengumuman pada panel administrator Akademi Kebidanan Bina Sehat (AKBIS).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23FFF5EB'/%3E%3Cpath d='M18 4L6 9.5V17.5C6 25.1 11.1 31.8 18 33.5C24.9 31.8 30 25.1 30 17.5V9.5L18 4Z' stroke='%23B85C4B' stroke-width='2' fill='%23FFF5EB'/%3E%3Cpath d='M18 11C15.8 11 14 12.8 14 15C14 17.5 18 22 18 22C18 22 22 17.5 22 15C22 12.8 20.2 11 18 11Z' fill='%23B85C4B'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[90] focus:px-gutter-md focus:py-gutter-sm focus:rounded focus:bg-light-primary focus:text-light-on-primary focus:font-body focus:text-label-lg focus:shadow-lg">Lewati ke konten utama</a>
+
+  <div class="min-h-screen" x-data="adminShell()" @keydown.escape.window="sidebarOpen = false; userOpen = false; logoutOpen = false">
+    <!-- Overlay sidebar mobile -->
+    <div x-show="sidebarOpen" x-cloak x-transition.opacity @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-[#302520]/55 lg:hidden" aria-hidden="true"></div>
+
+      <!-- SIDEBAR -->
+      <aside id="admin-sidebar" aria-label="Navigasi Panel Administrator" :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 w-[264px] shrink-0 bg-light-secondary text-light-on-secondary border-r border-light-outline flex flex-col justify-between transition-transform duration-200 ease-out lg:translate-x-0">
+        <div class="flex flex-col">
+          <div class="px-gutter-lg pt-gutter-lg pb-gutter-md flex items-start justify-between gap-gutter-sm">
+            <a href="index.html" class="flex items-center gap-gutter-md rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary-container">
+              <span class="w-11 h-11 rounded-md bg-light-surface flex items-center justify-center shrink-0"><svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 4L6 9.5V17.5C6 25.1 11.1 31.8 18 33.5C24.9 31.8 30 25.1 30 17.5V9.5L18 4Z" stroke="#B85C4B" stroke-width="2" fill="#FFF5EB"></path>
+              <path d="M18 11C15.8 11 14 12.8 14 15C14 17.5 18 22 18 22C18 22 22 17.5 22 15C22 12.8 20.2 11 18 11Z" fill="#B85C4B"></path>
+              <path d="M12.5 24.5C14.2 26.2 16 27 18 27C20 27 21.8 26.2 23.5 24.5" stroke="#70483D" stroke-width="2" stroke-linecap="round"></path>
+            </svg></span>
+              <span class="flex flex-col">
+                <span class="font-headline text-title-md text-light-on-secondary leading-tight">AKBIS Bina Sehat</span>
+                <span class="font-body text-label-sm text-light-primary-container">Panel Administrator</span>
+              </span>
+            </a>
+            <button type="button" @click="sidebarOpen = false" aria-label="Tutup menu navigasi" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-secondary hover:bg-light-surface/10 transition-colors duration-state-change">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-x" aria-hidden="true" focusable="false" data-icon="x"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>
+            </button>
+          </div>
+
+          <div class="h-px bg-light-on-secondary/15 mx-gutter-md" aria-hidden="true"></div>
+
+          <nav aria-label="Menu Administrator" class="px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+            <a href="index.html" class="admin-nav-link" @click="sidebarOpen = false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-layout-dashboard" aria-hidden="true" focusable="false" data-icon="layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></svg><span>Dashboard</span></a>
+            <a href="profil.html" class="admin-nav-link" @click="sidebarOpen = false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-building-2" aria-hidden="true" focusable="false" data-icon="building-2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /></svg><span>Profil Institusi</span></a>
+            <a href="sambutan.html" class="admin-nav-link" @click="sidebarOpen = false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-message-square-quote" aria-hidden="true" focusable="false" data-icon="message-square-quote"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /> <path d="M8 12a2 2 0 0 0 2-2V8H8" /> <path d="M14 12a2 2 0 0 0 2-2V8h-2" /></svg><span>Sambutan Direktur</span></a>
+            <a href="visi-misi.html" class="admin-nav-link" @click="sidebarOpen = false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-target" aria-hidden="true" focusable="false" data-icon="target"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg><span>Visi &amp; Misi</span></a>
+            <a href="program-studi.html" class="admin-nav-link" @click="sidebarOpen = false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-graduation-cap" aria-hidden="true" focusable="false" data-icon="graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg><span>Program Studi</span></a>
+            <a href="fasilitas.html" class="admin-nav-link" @click="sidebarOpen = false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-library" aria-hidden="true" focusable="false" data-icon="library"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></svg><span>Fasilitas</span></a>
+            <a href="berita.html" class="admin-nav-link" @click="sidebarOpen = false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-newspaper" aria-hidden="true" focusable="false" data-icon="newspaper"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" /> <path d="M18 14h-8" /> <path d="M15 18h-5" /> <path d="M10 6h8v4h-8V6Z" /></svg><span>Berita</span></a>
+            <a href="pengumuman.html" aria-current="page" class="admin-nav-link is-active" @click="sidebarOpen = false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-megaphone" aria-hidden="true" focusable="false" data-icon="megaphone"><path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg><span>Pengumuman</span></a>
+            <a href="pengabdian.html" class="admin-nav-link" @click="sidebarOpen = false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-heart-handshake" aria-hidden="true" focusable="false" data-icon="heart-handshake"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" /> <path d="m18 15-2-2" /> <path d="m15 18-2-2" /></svg><span>Pengabdian Masyarakat</span></a>
+          </nav>
+        </div>
+
+        <div class="px-gutter-md py-gutter-md border-t border-light-on-secondary/15 flex flex-col gap-gutter-xs">
+          <a href="../index.html" class="admin-nav-link" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-external-link" aria-hidden="true" focusable="false" data-icon="external-link"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg><span>Lihat Website</span>
+          </a>
+          <button type="button" @click="openLogout()" class="admin-nav-link w-full text-left">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-log-out" aria-hidden="true" focusable="false" data-icon="log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /></svg><span>Keluar</span>
+          </button>
+        </div>
+      </aside>
+
+    <div class="lg:pl-[264px] min-h-screen flex flex-col">
+      <!-- TOPBAR -->
+      <header class="sticky top-0 z-30 bg-light-surface-container border-b border-light-outline-variant shadow-[0_4px_20px_rgba(48,37,32,0.04)]">
+        <div class="px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <button type="button" @click="sidebarOpen = !sidebarOpen" aria-controls="admin-sidebar" :aria-expanded="sidebarOpen.toString()" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-secondary-container text-light-primary border border-light-outline-variant hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-menu" aria-hidden="true" focusable="false" data-icon="menu"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg>
+            </button>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 flex-wrap min-w-0">
+              <a href="index.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors">Panel Admin</a>
+              <span class="text-light-outline" aria-hidden="true">/</span>
+              <span aria-current="page" class="font-body text-body-md font-medium text-light-primary truncate max-w-[150px] sm:max-w-none">Pengumuman</span>
+            </nav>
+          </div>
+
+          <div class="relative shrink-0" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
+            <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-haspopup="true" aria-label="Menu pengguna Administrator" class="inline-flex items-center gap-gutter-sm pl-2 pr-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg inline-flex items-center justify-center shrink-0" aria-hidden="true">AD</span>
+              <span class="hidden md:flex flex-col text-left leading-tight">
+                <span class="font-body text-label-lg text-light-on-surface">Administrator</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant">admin@akbisbinasehat.ac.id</span>
+              </span>
+              <span class="inline-flex items-center justify-center text-light-on-surface-variant transition-transform" :class="open ? 'rotate-180' : ''"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-chevron-down" aria-hidden="true" focusable="false" data-icon="chevron-down"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+
+            <div x-show="open" x-cloak x-transition.origin.top.right class="absolute right-0 top-full mt-2 w-56 rounded-xl border border-light-outline-variant bg-light-surface-container shadow-[0_14px_36px_rgba(48,37,32,0.16)] py-2 z-50">
+              <div class="px-4 pb-2 pt-1 border-b border-light-outline-variant">
+                <p class="font-body text-label-lg text-light-on-surface">Administrator</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant break-all">admin@akbisbinasehat.ac.id</p>
+              </div>
+              <a href="../index.html" target="_blank" rel="noopener" class="mt-2 mx-2 px-3 py-2 rounded-lg inline-flex items-center gap-2 w-[calc(100%-16px)] font-body text-label-lg text-light-on-surface hover:bg-light-secondary-container hover:text-light-primary transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-external-link" aria-hidden="true" focusable="false" data-icon="external-link"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg><span>Lihat Website</span>
+              </a>
+              <button type="button" @click="openLogout()" class="mx-2 px-3 py-2 rounded-lg inline-flex items-center gap-2 w-[calc(100%-16px)] font-body text-label-lg text-light-primary hover:bg-light-secondary-container transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-log-out" aria-hidden="true" focusable="false" data-icon="log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /></svg><span>Keluar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1" class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1200px] w-full mx-auto focus:outline-none" x-data="announcementManager()">
+
+
+<section aria-label="Header Halaman" class="bg-light-surface-container rounded-xl p-gutter-lg lg:p-gutter-xl border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+  <div class="flex flex-col gap-gutter-xs">
+    <h1 class="font-display text-headline-lg text-light-on-surface">Kelola Pengumuman</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Kelola pengumuman akademik dan nonakademik yang ditampilkan pada halaman publik portal AKBIS.</p>
+  </div>
+  <button type="button" @click="openAdd()" class="btn btn-primary shrink-0 self-start sm:self-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-plus" aria-hidden="true" focusable="false" data-icon="plus"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>Tambah Pengumuman</span></button>
+</section>
+
+<section aria-label="Pencarian dan Filter" class="bg-light-surface-container rounded-xl p-gutter-md lg:p-gutter-lg border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)]">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-sm items-end">
+    <div class="lg:col-span-4 flex flex-col gap-gutter-xs">
+      <label for="search-pengumuman" class="form-label">Cari Pengumuman</label>
+      <div class="relative">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none inline-flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-search" aria-hidden="true" focusable="false" data-icon="search"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg></span>
+        <input id="search-pengumuman" type="search" x-model="search" placeholder="Cari judul pengumuman..." class="form-input !pl-10">
+      </div>
+    </div>
+        <div class="sm:col-span-1 lg:col-span-3 flex flex-col gap-gutter-xs">
+          <label for="filter-kategori-pengumuman" class="form-label">Kategori</label>
+          <select id="filter-kategori-pengumuman" x-model="category" class="form-input">
+            <option value="all">Semua Kategori</option>
+            <template x-for="c in categories" :key="c">
+              <option :value="c" x-text="c"></option>
+            </template>
+          </select>
+        </div>
+        <div class="sm:col-span-1 lg:col-span-2 flex flex-col gap-gutter-xs">
+          <label for="filter-status-pengumuman" class="form-label">Status</label>
+          <select id="filter-status-pengumuman" x-model="status" class="form-input">
+            <option value="all">Semua Status</option>
+            <template x-for="s in statuses" :key="s">
+              <option :value="s" x-text="s"></option>
+            </template>
+          </select>
+        </div>
+    <div class="sm:col-span-2 lg:col-span-3 flex items-center gap-gutter-sm">
+      <button type="button" @click="resetFilters()" class="btn btn-ghost w-full"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-rotate-ccw" aria-hidden="true" focusable="false" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg><span>Reset Filter</span></button>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="table-title-pengumuman" class="bg-light-surface-container rounded-xl border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] overflow-hidden min-w-0">
+  <div class="p-gutter-md lg:p-gutter-lg border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+    <h2 id="table-title-pengumuman" class="font-headline text-title-lg text-light-on-surface">Daftar Pengumuman</h2>
+    <span class="admin-badge badge-neutral" x-text="filtered.length + ' Data'"></span>
+  </div>
+
+  <div class="table-scroll w-full" x-show="filtered.length > 0">
+    <table class="admin-table" style="min-width: 920px">
+      <thead>
+        <tr>
+          <th scope="col" class="w-14">No.</th>
+          <th scope="col">Judul Pengumuman</th>
+          <th scope="col">Kategori</th>
+          <th scope="col">Tanggal Publikasi</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="!text-right">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <template x-for="(item, index) in paginated" :key="item.id">
+          <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <td class="tabular-nums text-light-on-surface-variant" x-text="(page - 1) * perPage + index + 1"></td>
+            <td>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-card lucide lucide-megaphone" aria-hidden="true" focusable="false" data-icon="megaphone"><path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg></span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-body text-label-lg text-light-on-surface" x-text="item.title"></span>
+                  <span class="admin-badge badge-priority self-start" x-show="item.priority" x-cloak>Prioritas</span>
+                </div>
+              </div>
+            </td>
+            <td><span class="admin-badge badge-neutral" x-text="item.category"></span></td>
+            <td class="whitespace-nowrap tabular-nums text-light-on-surface-variant" x-text="item.date"></td>
+            <td><span class="admin-badge" :class="badgeClass(item.status)" x-text="item.status"></span></td>
+            <td class="!text-right">
+              <div class="inline-flex items-center justify-end gap-2">
+                <button type="button" @click="openEdit(item)" class="table-action"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-topbar lucide lucide-pencil" aria-hidden="true" focusable="false" data-icon="pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg><span>Edit</span></button>
+                <button type="button" @click="askDelete(item)" class="table-action is-danger"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-topbar lucide lucide-trash-2" aria-hidden="true" focusable="false" data-icon="trash-2"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></svg><span>Hapus</span></button>
+              </div>
+            </td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+
+  <div x-show="filtered.length === 0" x-cloak class="px-gutter-lg py-section-sm flex flex-col items-center text-center gap-gutter-sm">
+    <span class="w-14 h-14 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-feature lucide lucide-inbox" aria-hidden="true" focusable="false" data-icon="inbox"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></svg></span>
+    <h3 class="font-headline text-title-md text-light-on-surface">Data tidak ditemukan</h3>
+    <p class="font-body text-body-md text-light-on-surface-variant max-w-md">Tidak ada data yang sesuai dengan pencarian atau filter yang dipilih. Coba ubah kata kunci atau reset filter.</p>
+    <button type="button" @click="resetFilters()" class="btn btn-outline btn-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-topbar lucide lucide-rotate-ccw" aria-hidden="true" focusable="false" data-icon="rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg><span>Reset Filter</span></button>
+  </div>
+
+  <div class="px-gutter-md lg:px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+    <p class="font-body text-label-sm text-light-on-surface-variant" x-text="filtered.length === 0 ? 'Tidak ada data untuk ditampilkan' : 'Menampilkan ' + ((page - 1) * perPage + 1) + '–' + Math.min(page * perPage, filtered.length) + ' dari ' + filtered.length + ' data'"></p>
+    <nav aria-label="Navigasi halaman tabel" class="flex items-center gap-gutter-xs flex-wrap justify-center">
+      <button type="button" @click="goTo(page - 1)" :disabled="page <= 1" class="btn btn-ghost btn-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-topbar lucide lucide-chevron-left" aria-hidden="true" focusable="false" data-icon="chevron-left"><path d="m15 18-6-6 6-6" /></svg><span>Sebelumnya</span></button>
+      <template x-for="p in pages" :key="p">
+        <button type="button" @click="goTo(p)" :aria-current="p === page ? 'page' : null" class="min-h-9 min-w-9 px-2 inline-flex items-center justify-center rounded border font-body text-label-sm transition-colors"
+          :class="p === page ? 'bg-light-primary text-light-on-primary border-light-primary' : 'bg-light-surface text-light-on-surface border-light-outline-variant hover:bg-light-secondary-container'">
+          <span x-text="p"></span>
+        </button>
+      </template>
+      <button type="button" @click="goTo(page + 1)" :disabled="page >= totalPages" class="btn btn-ghost btn-sm"><span>Berikutnya</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-topbar lucide lucide-chevron-right" aria-hidden="true" focusable="false" data-icon="chevron-right"><path d="m9 18 6-6-6-6" /></svg></button>
+    </nav>
+  </div>
+</section>
+
+  <!-- MODAL TAMBAH / EDIT -->
+  <div x-show="modalOpen" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="form-modal-title-pengumuman">
+    <div x-show="modalOpen" x-transition.opacity class="absolute inset-0 admin-modal-backdrop" @click="modalOpen = false"></div>
+    <div x-show="modalOpen" x-transition.scale.origin.center class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto admin-card p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="w-11 h-11 rounded-md bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-card lucide lucide-megaphone" aria-hidden="true" focusable="false" data-icon="megaphone"><path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg></span>
+          <div class="flex flex-col min-w-0">
+            <h2 id="form-modal-title-pengumuman" class="font-headline text-title-lg text-light-on-surface" x-text="modalMode === 'add' ? 'Tambah Pengumuman' : 'Edit Pengumuman'"></h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant">Lengkapi data di bawah ini, lalu simpan perubahan.</p>
+          </div>
+        </div>
+        <button type="button" @click="modalOpen = false" aria-label="Tutup formulir" class="btn btn-ghost btn-icon shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-x" aria-hidden="true" focusable="false" data-icon="x"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+      </div>
+      <form class="flex flex-col gap-gutter-md" @submit.prevent="save()" novalidate>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="pengumuman-judul" class="form-label">Judul Pengumuman <span class="text-light-primary" aria-hidden="true">*</span></label>
+          <input id="pengumuman-judul" type="text" x-model="form.title" placeholder="Contoh: Jadwal Pembekalan Praktik Klinik" class="form-input" :class="errors.title ? 'is-invalid' : ''">
+          <p class="form-error" role="alert" x-show="errors.title" x-cloak><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-circle-alert" aria-hidden="true" focusable="false" data-icon="circle-alert"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></svg><span x-text="errors.title"></span></p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="pengumuman-kategori" class="form-label">Kategori <span class="text-light-primary" aria-hidden="true">*</span></label>
+            <select id="pengumuman-kategori" x-model="form.category" class="form-input" :class="errors.category ? 'is-invalid' : ''">
+              <option value="Akademik">Akademik</option>
+              <option value="Kemahasiswaan">Kemahasiswaan</option>
+              <option value="Beasiswa">Beasiswa</option>
+              <option value="Umum">Umum</option>
+            </select>
+            <p class="form-error" role="alert" x-show="errors.category" x-cloak><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-circle-alert" aria-hidden="true" focusable="false" data-icon="circle-alert"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></svg><span x-text="errors.category"></span></p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="pengumuman-tanggal" class="form-label">Tanggal Publikasi <span class="text-light-primary" aria-hidden="true">*</span></label>
+            <input id="pengumuman-tanggal" type="text" x-model="form.date" placeholder="Contoh: 21 Des 2026" class="form-input" :class="errors.date ? 'is-invalid' : ''">
+            <p class="form-error" role="alert" x-show="errors.date" x-cloak><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-circle-alert" aria-hidden="true" focusable="false" data-icon="circle-alert"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></svg><span x-text="errors.date"></span></p>
+          </div>
+        </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="pengumuman-status" class="form-label">Status Publikasi <span class="text-light-primary" aria-hidden="true">*</span></label>
+            <select id="pengumuman-status" x-model="form.status" class="form-input" :class="errors.status ? 'is-invalid' : ''">
+              <option value="Aktif">Aktif</option>
+              <option value="Draft">Draft</option>
+            </select>
+            <p class="form-error" role="alert" x-show="errors.status" x-cloak><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-circle-alert" aria-hidden="true" focusable="false" data-icon="circle-alert"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></svg><span x-text="errors.status"></span></p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="pengumuman-ringkasan" class="form-label">Ringkasan Pengumuman <span class="text-light-primary" aria-hidden="true">*</span></label>
+            <textarea id="pengumuman-ringkasan" rows="4" x-model="form.excerpt" placeholder="Tuliskan ringkasan pengumuman..." class="form-input" :class="errors.excerpt ? 'is-invalid' : ''"></textarea>
+            <p class="form-error" role="alert" x-show="errors.excerpt" x-cloak><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-circle-alert" aria-hidden="true" focusable="false" data-icon="circle-alert"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></svg><span x-text="errors.excerpt"></span></p>
+          </div>
+        <label for="pengumuman-prioritas" class="inline-flex items-center gap-2 font-body text-body-md text-light-on-surface cursor-pointer">
+          <input id="pengumuman-prioritas" type="checkbox" x-model="form.priority" class="rounded border-light-outline text-light-primary focus:ring-light-primary w-4 h-4">
+          <span>Tandai sebagai pengumuman prioritas</span>
+        </label>
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <button type="button" @click="modalOpen = false" class="btn btn-ghost">Batal</button>
+          <button type="submit" class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-save" aria-hidden="true" focusable="false" data-icon="save"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg><span>Simpan Pengumuman</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS -->
+  <div x-show="deleteOpen" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="delete-title-pengumuman">
+    <div x-show="deleteOpen" x-transition.opacity class="absolute inset-0 admin-modal-backdrop" @click="deleteOpen = false"></div>
+    <div x-show="deleteOpen" x-transition.scale.origin.center class="relative w-full max-w-md admin-card p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <span class="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-card lucide lucide-trash-2" aria-hidden="true" focusable="false" data-icon="trash-2"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></svg></span>
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h2 id="delete-title-pengumuman" class="font-headline text-title-lg text-light-on-surface">Konfirmasi Hapus</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Apakah Anda yakin ingin menghapus <span class="font-semibold text-light-on-surface break-words" x-text="deleteTarget ? (deleteTarget.title || deleteTarget.name) : ''"></span>? Tindakan ini tidak dapat dibatalkan.</p>
+        </div>
+      </div>
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-gutter-sm">
+        <button type="button" @click="deleteOpen = false" class="btn btn-ghost">Batal</button>
+        <button type="button" @click="confirmDelete()" class="btn btn-danger"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-trash-2" aria-hidden="true" focusable="false" data-icon="trash-2"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></svg><span>Ya, Hapus</span></button>
+      </div>
+    </div>
+  </div>
+
+      </main>
+    </div>
+
+      <!-- MODAL KONFIRMASI KELUAR -->
+      <div x-show="logoutOpen" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
+        <div x-show="logoutOpen" x-transition.opacity class="absolute inset-0 admin-modal-backdrop" @click="logoutOpen = false"></div>
+        <div x-show="logoutOpen" x-transition.scale.origin.center class="relative w-full max-w-md admin-card p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-card lucide lucide-log-out" aria-hidden="true" focusable="false" data-icon="log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /></svg>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="logout-modal-title" class="font-headline text-title-lg text-light-on-surface">Konfirmasi Keluar</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Anda yakin ingin keluar dari panel administrator AKBIS? Anda perlu masuk kembali untuk mengelola konten website.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-end gap-gutter-sm">
+            <button type="button" @click="logoutOpen = false" class="btn btn-ghost">Batal</button>
+            <button type="button" @click="confirmLogout()" class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-log-out" aria-hidden="true" focusable="false" data-icon="log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /></svg><span>Ya, Keluar</span></button>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <!-- Kontainer notifikasi -->
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+  <script src="assets/admin-data.js"></script>
+  <script src="assets/admin.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+</body>
+</html>
