@@ -1,0 +1,90 @@
+/* Gaya bersama prototipe AKBIS — mengikuti desain Google Stitch */
+
+/* Ikon Lucide inline: ukuran & perataan konsisten
+   - topbar 16px, navbar 18px, tombol 18px, card 24px, ikon fitur besar 32px */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  line-height: 0;
+  overflow: visible;
+}
+.icon-topbar { width: 16px; height: 16px; }
+.icon-nav { width: 18px; height: 18px; }
+.icon-button { width: 18px; height: 18px; }
+.icon-card { width: 24px; height: 24px; }
+.icon-feature { width: 32px; height: 32px; }
+
+[x-cloak] { display: none !important; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+
+img { max-width: 100%; }
+
+/* Tautan navigasi dengan indikator garis bawah aktif */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 4px;
+  color: #302520;
+  transition: color 150ms ease-out;
+  white-space: nowrap;
+}
+.nav-link:hover { color: #994435; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #B85C4B;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+.nav-link.is-active { color: #994435; }
+.nav-link.is-active::after { transform: scaleX(1); }
+
+/* Varian tautan navigasi di dalam menu mobile */
+.nav-link-mobile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #302520;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.nav-link-mobile:hover,
+.nav-link-mobile.is-active {
+  background-color: #FFEDE8;
+  color: #994435;
+}
+
+/* Fokus keyboard yang konsisten */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #B85C4B;
+  outline-offset: 2px;
+}
+
+/* Animasi masuk sederhana untuk panel yang dibuka */
+.fade-enter { animation: fadeIn 180ms ease-out; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sembunyikan scrollbar horizontal pada galeri chip */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Perataan teks artikel detail berita */
+.article-body p { margin-bottom: 1rem; }
+.article-body p:last-child { margin-bottom: 0; }

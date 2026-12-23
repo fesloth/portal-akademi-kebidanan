@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Akademi Kebidanan Bina Sehat (AKBIS)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-terracotta': '#B85C4B',
+        'secondary-warm-brown': '#70483D',
+        'accent-peach': '#F3C6B8',
+        'background-cream': '#FFF5EB',
+        'surface-white': '#FFFFFF',
+        'text-dark-brown': '#302520',
+        'terracotta-deep': '#994435',
+        'terracotta-soft': '#FFEDE9',
+        'peach-soft': '#FFEDE8',
+        'warm-border': '#EAE1D7',
+        'muted-brown': '#645D56',
+        'light-primary': '#994435',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F3C6B8',
+        'light-on-primary-container': '#3F0300',
+        'light-secondary': '#70483D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE8',
+        'light-on-secondary-container': '#302520',
+        'light-surface': '#FFF5EB',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#F9EFE5',
+        'light-on-surface': '#302520',
+        'light-on-surface-variant': '#645D56',
+        'light-outline': '#978F87',
+        'light-outline-variant': '#EAE1D7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"Lora"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12 w-full overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SECTION: INSTITUTIONAL IDENTITY & CAMPUS PHOTOGRAPHY WITH WARM TERRACOTTA OVERLAY -->
+    <section aria-label="Identitas Institusi AKBIS" class="lg:col-span-6 relative overflow-hidden bg-light-secondary text-light-on-primary min-h-[280px] lg:min-h-[1024px] flex flex-col justify-between p-gutter-lg lg:p-page-margin" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <!-- Campus Photography -->
+      <img src="images/image_1.png" alt="Mahasiswi Akademi Kebidanan Bina Sehat di lingkungan kampus" class="absolute inset-0 w-full h-full object-cover">
+      <!-- Warm Terracotta Overlay -->
+      <div class="absolute inset-0 bg-light-primary/80" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-light-secondary/60" aria-hidden="true"></div>
+
+      <!-- Institutional Identity Header -->
+      <div class="relative z-10 flex items-center gap-gutter-md">
+        <div class="w-11 h-11 rounded-md bg-light-surface border border-light-primary-container flex items-center justify-center shrink-0 shadow-[0_4px_12px_rgba(48,37,32,0.12)]">
+          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 4L6 9.5V17.5C6 25.1 11.1 31.8 18 33.5C24.9 31.8 30 25.1 30 17.5V9.5L18 4Z" stroke="#B85C4B" stroke-width="2" fill="#FFF5EB"></path>
+            <path d="M18 11C15.8 11 14 12.8 14 15C14 17.5 18 22 18 22C18 22 22 17.5 22 15C22 12.8 20.2 11 18 11Z" fill="#B85C4B"></path>
+            <path d="M12.5 24.5C14.2 26.2 16 27 18 27C20 27 21.8 26.2 23.5 24.5" stroke="#70483D" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-on-primary leading-tight" data-design-text-token="title-lg">
+            Akademi Kebidanan Bina Sehat
+          </span>
+          <span class="font-body text-label-sm text-light-surface" data-design-text-token="label-sm">
+            Portal Resmi Administrator Kampus
+          </span>
+        </div>
+      </div>
+
+      <!-- Editorial Tagline -->
+      <div class="relative z-10 flex flex-col gap-gutter-md max-w-lg pt-gutter-xl">
+        <span class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary/80 border border-light-primary-container/50 text-light-on-primary font-body text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+          <span>Sistem Informasi Akademik &amp; Konten</span>
+        </span>
+
+        <h1 class="font-display text-headline-lg-mobile lg:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+          Kelola Informasi, Wujudkan Pelayanan Terbaik.
+        </h1>
+
+        <p class="hidden sm:block font-body text-body-lg text-light-surface text-pretty" data-design-text-token="body-lg">
+          Pusat pengelolaan berita kampus, pengumuman akademik, dan dokumentasi program pengabdian masyarakat Akademi Kebidanan Bina Sehat.
+        </p>
+
+        <div class="hidden lg:flex items-center gap-gutter-md pt-gutter-sm border-t border-light-primary-container/35">
+          <span class="font-body text-label-sm text-light-surface" data-design-text-token="label-sm">
+            Yogyakarta, Indonesia • Terakreditasi LAM-PTKes
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SECTION: LOGIN FORM -->
+    <section aria-label="Formulir Masuk Administrator" class="lg:col-span-6 bg-light-surface flex items-center justify-center p-gutter-md sm:p-gutter-xl lg:p-page-margin">
+      <div class="w-full max-w-[440px] bg-light-surface-container rounded-xl p-gutter-lg sm:p-gutter-xl border border-light-outline-variant shadow-[0_14px_40px_rgba(48,37,32,0.08)] flex flex-col gap-gutter-lg">
+
+        <!-- AKBIS Logo & Heading -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-light-secondary-container border border-light-outline-variant flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M18 4L6 9.5V17.5C6 25.1 11.1 31.8 18 33.5C24.9 31.8 30 25.1 30 17.5V9.5L18 4Z" stroke="#B85C4B" stroke-width="2" fill="#FFF5EB"></path>
+                <path d="M18 11C15.8 11 14 12.8 14 15C14 17.5 18 22 18 22C18 22 22 17.5 22 15C22 12.8 20.2 11 18 11Z" fill="#B85C4B"></path>
+                <path d="M12.5 24.5C14.2 26.2 16 27 18 27C20 27 21.8 26.2 23.5 24.5" stroke="#70483D" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">AKBIS Bina Sehat</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Panel Administrator</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Selamat Datang
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Masuk ke panel administrator AKBIS.
+            </p>
+          </div>
+        </div>
+
+        <!-- Validation Error Message Example -->
+        <div id="login-error" role="alert" class="bg-terracotta-soft border border-light-primary rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-lg text-light-primary mt-0.5 shrink-0" aria-hidden="true">error</span>
+          <p id="login-error-text" class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">
+            Email atau kata sandi yang Anda masukkan tidak sesuai. Silakan periksa kembali.
+          </p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="admin-login-form" novalidate class="flex flex-col gap-gutter-md">
+          <!-- Email Input -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-email" class="font-body text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+              Email Administrator
+            </label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="admin-email" name="email" type="email" autocomplete="email" value="admin@akbisbinasehat.ac.id" placeholder="nama@akbisbinasehat.ac.id" required class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary-container">
+            </div>
+          </div>
+
+          <!-- Password Input with Show/Hide Icon -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-password" class="font-body text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+              Kata Sandi
+            </label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" value="akbis2026" placeholder="Masukkan kata sandi" required class="w-full min-h-[44px] pl-10 pr-12 py-gutter-sm rounded border border-light-primary bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary-container">
+              <button id="toggle-password" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center rounded text-light-on-surface-variant hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ingat Saya Checkbox -->
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <label for="remember-me" class="inline-flex items-center gap-gutter-sm cursor-pointer select-none min-h-[44px]">
+              <input id="remember-me" name="remember" type="checkbox" class="w-4 h-4 rounded-sm border-light-outline text-light-primary focus:ring-light-primary-container">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ingat Saya</span>
+            </label>
+          </div>
+
+          <!-- Masuk Button -->
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg shadow-[0_6px_20px_rgba(153,68,53,0.22)] hover:bg-light-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Masuk</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">login</span>
+          </button>
+        </form>
+
+        <!-- Kembali ke Beranda Link -->
+        <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-center">
+          <a href="../beranda-akbis-revisi/BerandaAKBISRevisi.html" class="min-h-[44px] inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke Beranda</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (() => {
+      const passwordInput = document.getElementById('admin-password');
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = toggleBtn ? toggleBtn.querySelector('.material-symbols-outlined') : null;
+      const loginForm = document.getElementById('admin-login-form');
+      const emailInput = document.getElementById('admin-email');
+      const errorBox = document.getElementById('login-error');
+      const errorText = document.getElementById('login-error-text');
+
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', () => {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-pressed', String(isPassword));
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+          if (toggleIcon) {
+            toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          }
+        });
+      }
+
+      if (loginForm && emailInput && passwordInput && errorBox && errorText) {
+        loginForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const emailVal = emailInput.value.trim();
+          const passVal = passwordInput.value;
+
+          if (!emailVal || !emailVal.includes('@')) {
+            errorText.textContent = 'Masukkan alamat email administrator yang valid.';
+            errorBox.hidden = false;
+            emailInput.focus();
+            return;
+          }
+
+          if (!passVal || passVal.length < 6) {
+            errorText.textContent = 'Kata sandi wajib diisi minimal 6 karakter.';
+            errorBox.hidden = false;
+            passwordInput.focus();
+            return;
+          }
+
+          errorText.textContent = 'Email atau kata sandi yang Anda masukkan tidak sesuai. Silakan periksa kembali.';
+          errorBox.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

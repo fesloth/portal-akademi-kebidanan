@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Akademi Kebidanan Bina Sehat (AKBIS)</title>
+  <meta name="description" content="Portal resmi Akademi Kebidanan Bina Sehat (AKBIS): profil, program studi D3 Kebidanan, fasilitas, berita, pengumuman, dan pengabdian masyarakat.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23FFF5EB'/%3E%3Cpath d='M18 4L6 9.5V17.5C6 25.1 11.1 31.8 18 33.5C24.9 31.8 30 25.1 30 17.5V9.5L18 4Z' stroke='%23B85C4B' stroke-width='2' fill='%23FFF5EB'/%3E%3Cpath d='M18 11C15.8 11 14 12.8 14 15C14 17.5 18 22 18 22C18 22 22 17.5 22 15C22 12.8 20.2 11 18 11Z' fill='%23B85C4B'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/data.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-gutter-md focus:py-gutter-sm focus:rounded focus:bg-light-primary focus:text-light-on-primary focus:font-body focus:text-label-lg focus:shadow-lg">Lewati ke konten utama</a>
+  <div class="min-h-screen flex flex-col">
+    <!-- TOP BAR -->
+    <aside aria-label="Kontak cepat dan media sosial" class="bg-light-secondary text-light-on-secondary border-b border-light-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs">
+          <a href="tel:+62274552819" class="inline-flex items-center gap-2 text-light-on-secondary hover:opacity-85 transition-opacity duration-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-topbar lucide lucide-phone" aria-hidden="true" focusable="false" data-icon="phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+            <span class="font-body text-label-sm tabular-nums">(0274) 552-819</span>
+          </a>
+          <a href="mailto:info@akbisbinasehat.ac.id" class="inline-flex items-center gap-2 text-light-on-secondary hover:opacity-85 transition-opacity duration-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-topbar lucide lucide-mail" aria-hidden="true" focusable="false" data-icon="mail"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+            <span class="font-body text-label-sm">info@akbisbinasehat.ac.id</span>
+          </a>
+          <span class="hidden md:inline-flex items-center gap-2 text-light-on-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-topbar lucide lucide-map-pin" aria-hidden="true" focusable="false" data-icon="map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>
+            <span class="font-body text-label-sm">Jl. Kesehatan No. 48, Yogyakarta</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-gutter-md" aria-label="Media Sosial AKBIS">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram AKBIS" class="text-light-on-secondary hover:opacity-80 transition-opacity duration-state-change"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook AKBIS" class="text-light-on-secondary hover:opacity-80 transition-opacity duration-state-change"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"></path></svg></a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube AKBIS" class="text-light-on-secondary hover:opacity-80 transition-opacity duration-state-change"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"></path></svg></a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- NAVIGATION BAR -->
+    <header data-site-header class="sticky top-0 z-40 bg-light-surface-container border-b border-light-outline-variant shadow-[0_4px_20px_rgba(48,37,32,0.04)]" x-data="{ mobileOpen: false }" @keydown.escape.window="mobileOpen = false" @resize.window="if (window.innerWidth >= 1024) mobileOpen = false">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md lg:py-gutter-lg flex items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <a href="#beranda" class="flex items-center gap-gutter-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded" aria-label="AKBIS Bina Sehat — Beranda">
+          <div class="w-11 h-11 rounded-md bg-light-secondary-container border border-light-outline-variant flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 4L6 9.5V17.5C6 25.1 11.1 31.8 18 33.5C24.9 31.8 30 25.1 30 17.5V9.5L18 4Z" stroke="#B85C4B" stroke-width="2" fill="#FFF5EB"></path>
+              <path d="M18 11C15.8 11 14 12.8 14 15C14 17.5 18 22 18 22C18 22 22 17.5 22 15C22 12.8 20.2 11 18 11Z" fill="#B85C4B"></path>
+              <path d="M12.5 24.5C14.2 26.2 16 27 18 27C20 27 21.8 26.2 23.5 24.5" stroke="#70483D" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight">AKBIS Bina Sehat</span>
+            <span class="hidden sm:block font-body text-label-sm text-light-on-surface-variant">Akademi Kebidanan Bina Sehat</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-md xl:gap-gutter-lg">
+          <a href="#beranda" data-nav-target="beranda" class="nav-link font-body text-label-lg shrink-0">Beranda</a>
+          <a href="#sambutan" data-nav-target="profil" class="nav-link font-body text-label-lg shrink-0">Profil</a>
+          <a href="#program-studi" data-nav-target="program-studi" class="nav-link font-body text-label-lg shrink-0">Program Studi</a>
+          <a href="#fasilitas" data-nav-target="fasilitas" class="nav-link font-body text-label-lg shrink-0">Fasilitas</a>
+          <div class="relative flex items-center gap-2" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
+            <a href="#berita" data-nav-target="informasi" class="nav-link font-body text-label-lg shrink-0">Informasi</a>
+            <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-haspopup="true" aria-label="Buka submenu Informasi" class="inline-flex items-center justify-center w-6 h-6 rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-secondary-container transition-colors">
+              <span class="inline-flex items-center justify-center transition-transform" :class="open ? 'rotate-180' : ''"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-chevron-down" aria-hidden="true" focusable="false" data-icon="chevron-down"><path d="m6 9 6 6 6-6" /></svg></span>
+            </button>
+            <div x-show="open" x-transition.origin.top.left x-cloak class="absolute left-0 top-full mt-2 w-52 rounded-lg border border-light-outline-variant bg-light-surface-container shadow-[0_10px_30px_rgba(48,37,32,0.12)] py-2 z-50">
+              <a href="#berita" class="block px-4 py-2 font-body text-label-lg text-light-on-surface hover:bg-light-secondary-container hover:text-light-primary transition-colors">Berita</a>
+              <a href="#pengumuman" class="block px-4 py-2 font-body text-label-lg text-light-on-surface hover:bg-light-secondary-container hover:text-light-primary transition-colors">Pengumuman</a>
+            </div>
+          </div>
+          <a href="#pengabdian" data-nav-target="pengabdian" class="nav-link font-body text-label-lg shrink-0">Pengabdian Masyarakat</a>
+          <a href="#kontak" data-nav-target="kontak" class="nav-link font-body text-label-lg shrink-0">Kontak</a>
+        </nav>
+
+        <button type="button" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen.toString()" aria-controls="mobile-nav" :aria-label="mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change">
+          <span x-show="!mobileOpen" class="inline-flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-menu" aria-hidden="true" focusable="false" data-icon="menu"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg></span><span x-show="mobileOpen" x-cloak class="inline-flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-nav lucide lucide-x" aria-hidden="true" focusable="false" data-icon="x"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></span>
+        </button>
+      </div>
+
+      <nav id="mobile-nav" aria-label="Navigasi Mobile" x-show="mobileOpen" x-cloak x-transition.origin.top class="lg:hidden bg-light-surface-container border-t border-light-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-2 max-h-[75vh] overflow-y-auto">
+          <a href="#beranda" data-nav-target="beranda" @click="mobileOpen = false" class="nav-link-mobile font-body text-label-lg">Beranda</a>
+          <a href="#sambutan" data-nav-target="profil" @click="mobileOpen = false" class="nav-link-mobile font-body text-label-lg">Profil</a>
+          <a href="#program-studi" data-nav-target="program-studi" @click="mobileOpen = false" class="nav-link-mobile font-body text-label-lg">Program Studi</a>
+          <a href="#fasilitas" data-nav-target="fasilitas" @click="mobileOpen = false" class="nav-link-mobile font-body text-label-lg">Fasilitas</a>
+          <a href="#berita" data-nav-target="informasi" @click="mobileOpen = false" class="nav-link-mobile font-body text-label-lg">Informasi</a>
+          <a href="#pengabdian" data-nav-target="pengabdian" @click="mobileOpen = false" class="nav-link-mobile font-body text-label-lg">Pengabdian Masyarakat</a>
+          <a href="#kontak" data-nav-target="kontak" @click="mobileOpen = false" class="nav-link-mobile font-body text-label-lg">Kontak</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none" data-scrollspy="beranda">
+      <!-- HERO -->
+      <section id="beranda" data-spy-target="beranda" class="bg-light-surface py-section-md lg:py-section-lg">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg pr-0 lg:pr-gutter-lg">
+            <span class="self-start inline-flex items-center gap-2 px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-graduation-cap" aria-hidden="true" focusable="false" data-icon="graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg>
+              <span>Akreditasi Baik Sekali • Kampus Vokasi Kebidanan</span>
+            </span>
+
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+              Mewujudkan Bidan <span class="text-light-primary">Profesional, Peduli,</span> dan Berintegritas.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty leading-relaxed">
+              Bersama membangun generasi tenaga kesehatan yang kompeten dan berdedikasi untuk masyarakat.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="program-studi.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg shadow-[0_6px_20px_rgba(153,68,53,0.22)] hover:bg-light-secondary transition-colors duration-state-change">
+                <span>Jelajahi Kampus</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+              </a>
+
+              <a href="pengabdian.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-md rounded border-2 border-light-secondary bg-light-surface-container text-light-secondary font-body text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-heart-handshake" aria-hidden="true" focusable="false" data-icon="heart-handshake"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" /> <path d="m18 15-2-2" /> <path d="m15 18-2-2" /></svg>
+                <span>Pengabdian Masyarakat</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-light-surface-container p-gutter-md rounded-xl border border-light-outline-variant shadow-[0_14px_40px_rgba(48,37,32,0.08)] flex flex-col gap-gutter-sm">
+              <img src="assets/images/hero-campus.png" alt="Mahasiswi Akademi Kebidanan Bina Sehat berdiskusi bersama di lingkungan kampus" class="w-full h-[280px] sm:h-[380px] lg:h-[440px] object-cover rounded-lg">
+              <div class="px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-md">
+                <span class="font-body text-label-sm text-light-on-surface-variant">Pendidikan Vokasi D3 Kebidanan Berbasis Praktik Klinik</span>
+                <span class="font-body text-label-sm text-light-primary tabular-nums">Sejak 2004</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAMBUTAN DIREKTUR -->
+      <section id="sambutan" data-spy-target="profil" class="bg-light-surface-container py-section-lg border-y border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-4">
+            <div class="bg-light-surface p-gutter-md rounded-xl border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)]">
+              <img src="assets/images/direktur.png" alt="Potret Direktur Akademi Kebidanan Bina Sehat" class="w-full h-[380px] object-cover object-top rounded-lg">
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <span class="font-body text-label-lg text-light-primary">Sambutan Direktur</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Mendidik dengan Hati, Mengabdi dengan Ilmu
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Selamat datang di Akademi Kebidanan Bina Sehat (AKBIS). Sejak berdiri, kami berkomitmen menyelenggarakan pendidikan vokasi kebidanan yang berpusat pada kemanusiaan, ketelitian klinis, dan pengabdian nyata bagi kesehatan ibu dan anak di Indonesia.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+              Melalui pembelajaran berbasis praktik klinik serta pendampingan langsung di tengah masyarakat, setiap lulusan kami dibekali kepekaan sosial dan integritas profesi untuk menjawab tantangan kesehatan keluarga masa kini.
+            </p>
+
+            <div class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-headline text-title-lg text-light-on-surface">Dr. Hj. Siti Rahmawati, S.Si.T., M.Kes.</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Direktur Akademi Kebidanan Bina Sehat</span>
+              </div>
+
+              <a href="profil.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-secondary bg-light-surface text-light-secondary font-body text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+                <span>Selengkapnya</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISI DAN MISI -->
+      <section id="visi-misi" data-spy-target="profil" class="bg-light-surface py-section-lg">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <span class="font-body text-label-lg text-light-primary">Arah &amp; Komitmen Institusi</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+              Visi dan Misi Akademi
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-container rounded-lg p-gutter-xl border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md h-full">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-feature lucide lucide-eye" aria-hidden="true" focusable="false" data-icon="eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></svg>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-surface">Visi</h3>
+              </div>
+              <p class="font-body text-body-lg text-light-on-surface leading-relaxed text-pretty">
+                “Menjadi institusi pendidikan vokasi kebidanan yang unggul, humanis, dan terpercaya dalam menghasilkan bidan profesional yang berintegritas serta berdaya saing di tingkat nasional pada tahun 2030.”
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Visi ini menjadi landasan seluruh kegiatan tridharma perguruan tinggi, memadukan penguasaan ilmu kebidanan berbasis bukti dengan nilai-nilai kepedulian terhadap kesehatan ibu dan anak.
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container rounded-lg p-gutter-xl border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md h-full">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-feature lucide lucide-flag" aria-hidden="true" focusable="false" data-icon="flag"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /> <line x1="4" x2="4" y1="22" y2="15" /></svg>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-surface">Misi</h3>
+              </div>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-start gap-gutter-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-circle-check" aria-hidden="true" focusable="false" data-icon="circle-check"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg>
+                  <span class="font-body text-body-md text-light-on-surface-variant">Menyelenggarakan pendidikan D3 Kebidanan yang adaptif terhadap perkembangan ilmu kesehatan maternal dan neonatal.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-circle-check" aria-hidden="true" focusable="false" data-icon="circle-check"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg>
+                  <span class="font-body text-body-md text-light-on-surface-variant">Mengembangkan penelitian terapan di bidang kesehatan ibu, bayi, dan keluarga berbasis kebutuhan masyarakat lokal.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-circle-check" aria-hidden="true" focusable="false" data-icon="circle-check"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg>
+                  <span class="font-body text-body-md text-light-on-surface-variant">Melaksanakan pengabdian kepada masyarakat secara berkelanjutan untuk meningkatkan derajat kesehatan keluarga.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-circle-check" aria-hidden="true" focusable="false" data-icon="circle-check"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></svg>
+                  <span class="font-body text-body-md text-light-on-surface-variant">Menjalin kemitraan strategis dengan rumah sakit, puskesmas, dan organisasi profesi kebidanan.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAM STUDI -->
+      <section id="program-studi" data-spy-target="program-studi" class="bg-light-surface-container py-section-lg border-y border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-page-margin">
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-6 p-gutter-lg lg:p-section-sm flex flex-col gap-gutter-md">
+              <span class="self-start inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm">
+                Program Pendidikan Vokasi
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+                Program Studi D3 Kebidanan
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Program Diploma III Kebidanan dirancang selama 6 semester dengan proporsi 60% praktik klinik dan laboratorium serta 40% pendalaman teori. Mahasiswa dibimbing langsung oleh dosen praktisi dan bidan senior di fasilitas kesehatan mitra.
+              </p>
+
+              <div class="grid grid-cols-3 gap-gutter-md py-gutter-md border-y border-light-outline-variant">
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-lg text-light-primary tabular-nums">3 Tahun</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Masa Studi (6 Semester)</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-lg text-light-primary tabular-nums">A.Md.Keb</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Gelar Lulusan</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-lg text-light-primary tabular-nums">98%</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Kelulusan Uji Kompetensi</span>
+                </div>
+              </div>
+
+              <div class="pt-gutter-xs">
+                <a href="program-studi.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+                  <span>Lihat Detail Program</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 h-full">
+              <img src="assets/images/prodi-praktik.png" alt="Pembelajaran praktik Program Studi D3 Kebidanan AKBIS" class="w-full h-full min-h-[260px] lg:min-h-[360px] object-cover" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FASILITAS -->
+      <section id="fasilitas" data-spy-target="fasilitas" class="bg-light-surface py-section-lg">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-prose">
+              <span class="font-body text-label-lg text-light-primary">Sarana Pembelajaran</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+                Fasilitas Kampus Terpadu
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty">
+              Lingkungan belajar yang tenang, bersih, dan dilengkapi perangkat simulasi klinis sesuai standar pelayanan kebidanan nasional.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-container rounded-lg p-gutter-md border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md h-full">
+              <img src="assets/images/fasilitas-lab.png" alt="Laboratorium Kebidanan AKBIS" class="w-full h-44 object-cover rounded-md" loading="lazy">
+              <div class="flex flex-col gap-2 px-gutter-xs pb-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface">Laboratorium Kebidanan</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Dilengkapi manekin anatomi persalinan, instrumen ANC/PNC, dan peralatan pemeriksaan kehamilan modern.</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container rounded-lg p-gutter-md border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md h-full">
+              <img src="assets/images/fasilitas-perpustakaan.png" alt="Perpustakaan Akademi Kebidanan Bina Sehat" class="w-full h-44 object-cover rounded-md" loading="lazy">
+              <div class="flex flex-col gap-2 px-gutter-xs pb-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface">Perpustakaan</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Koleksi buku teks kesehatan, jurnal ilmiah kebidanan terakreditasi, serta ruang baca yang nyaman dan kondusif.</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container rounded-lg p-gutter-md border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md h-full">
+              <img src="assets/images/fasilitas-ruang-praktik.png" alt="Ruang Praktik Klinik Kebidanan" class="w-full h-44 object-cover rounded-md" loading="lazy">
+              <div class="flex flex-col gap-2 px-gutter-xs pb-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface">Ruang Praktik</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Simulasi ruang bersalin dan perawatan bayi baru lahir yang menyerupai kondisi pelayanan klinik sesungguhnya.</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container rounded-lg p-gutter-md border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md h-full">
+              <img src="assets/images/fasilitas-ruang-kuliah.png" alt="Ruang Kuliah Akademi Kebidanan Bina Sehat" class="w-full h-44 object-cover rounded-md" loading="lazy">
+              <div class="flex flex-col gap-2 px-gutter-xs pb-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface">Ruang Kuliah</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Ruang kelas ergonomis berpendingin udara dengan perangkat presentasi interaktif dan pencahayaan alami.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="flex justify-center pt-gutter-xs">
+            <a href="fasilitas.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-secondary bg-light-surface text-light-secondary font-body text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+              <span>Lihat Semua Fasilitas</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PENGABDIAN MASYARAKAT -->
+      <section id="pengabdian" data-spy-target="pengabdian" class="bg-peach-soft py-section-lg border-y border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-gutter-md max-w-2xl mx-auto">
+            <span class="inline-flex items-center gap-2 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-primary font-body text-label-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-heart-handshake" aria-hidden="true" focusable="false" data-icon="heart-handshake"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" /> <path d="m18 15-2-2" /> <path d="m15 18-2-2" /></svg>
+              <span>Program Unggulan AKBIS</span>
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Pengabdian Masyarakat untuk Kesehatan Keluarga
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty leading-relaxed">
+              Wujud nyata kepedulian dosen dan mahasiswi AKBIS dalam mendampingi ibu hamil, balita, dan keluarga di wilayah binaan melalui layanan edukasi serta pemeriksaan kesehatan langsung.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+            <article class="bg-light-surface-container rounded-xl overflow-hidden border border-light-outline-variant shadow-[0_10px_30px_rgba(48,37,32,0.07)] flex flex-col justify-between h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+              <div>
+                <img src="assets/images/ks-edukasi-ibu-hamil.png" alt="Kegiatan Edukasi Kesehatan Ibu Hamil bersama mahasiswi AKBIS" class="w-full h-64 object-cover" loading="lazy">
+                <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm">Kesehatan Maternal</span>
+                    <span class="inline-flex items-center gap-2 font-body text-label-sm text-light-on-surface-variant tabular-nums">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-calendar-days" aria-hidden="true" focusable="false" data-icon="calendar-days"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></svg>
+                      <span>14 November 2026</span>
+                    </span>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Edukasi Kesehatan Ibu Hamil</h3>
+                  <div class="inline-flex items-center gap-2 text-light-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-map-pin" aria-hidden="true" focusable="false" data-icon="map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>
+                    <span class="font-body text-label-sm">Balai Desa Sukamaju, Sleman</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">Kelas pendampingan gizi seimbang, senam hamil ringan, dan pengenalan tanda bahaya kehamilan bersama tim dosen kebidanan.</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-label-sm text-light-on-surface-variant">42 Peserta Ibu Hamil</span>
+                <a href="pengabdian-detail.html?slug=edukasi-kesehatan-ibu-hamil" class="min-h-[44px] inline-flex items-center gap-2 text-light-primary font-body text-label-lg hover:text-light-secondary transition-colors duration-state-change">
+                  <span>Lihat Detail</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+                </a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-container rounded-xl overflow-hidden border border-light-outline-variant shadow-[0_10px_30px_rgba(48,37,32,0.07)] flex flex-col justify-between h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+              <div>
+                <img src="assets/images/ks-posyandu-balita.png" alt="Pelayanan Posyandu Balita oleh mahasiswi kebidanan AKBIS" class="w-full h-64 object-cover" loading="lazy">
+                <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm">Tumbuh Kembang Anak</span>
+                    <span class="inline-flex items-center gap-2 font-body text-label-sm text-light-on-surface-variant tabular-nums">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-calendar-days" aria-hidden="true" focusable="false" data-icon="calendar-days"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></svg>
+                      <span>22 November 2026</span>
+                    </span>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Pelayanan Posyandu Balita</h3>
+                  <div class="inline-flex items-center gap-2 text-light-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-map-pin" aria-hidden="true" focusable="false" data-icon="map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>
+                    <span class="font-body text-label-sm">Posyandu Melati III, Bantul</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">Pemantauan berat dan tinggi badan balita, pencatatan KMS, serta konseling pencegahan stunting bagi orang tua.</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-label-sm text-light-on-surface-variant">65 Balita Terlayani</span>
+                <a href="pengabdian-detail.html?slug=pelayanan-posyandu-balita" class="min-h-[44px] inline-flex items-center gap-2 text-light-primary font-body text-label-lg hover:text-light-secondary transition-colors duration-state-change">
+                  <span>Lihat Detail</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+                </a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-container rounded-xl overflow-hidden border border-light-outline-variant shadow-[0_10px_30px_rgba(48,37,32,0.07)] flex flex-col justify-between h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+              <div>
+                <img src="assets/images/ks-asi-eksklusif.png" alt="Sosialisasi ASI Eksklusif kepada ibu menyusui" class="w-full h-64 object-cover" loading="lazy">
+                <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm">Gizi &amp; Laktasi</span>
+                    <span class="inline-flex items-center gap-2 font-body text-label-sm text-light-on-surface-variant tabular-nums">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-calendar-days" aria-hidden="true" focusable="false" data-icon="calendar-days"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></svg>
+                      <span>05 Desember 2026</span>
+                    </span>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Sosialisasi ASI Eksklusif</h3>
+                  <div class="inline-flex items-center gap-2 text-light-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-map-pin" aria-hidden="true" focusable="false" data-icon="map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>
+                    <span class="font-body text-label-sm">Puskesmas Pembantu Condongcatur</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">Edukasi teknik menyusui yang benar, manajemen ASI perah bagi ibu bekerja, dan dukungan konselor laktasi kampus.</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-label-sm text-light-on-surface-variant">38 Ibu Menyusui</span>
+                <a href="pengabdian-detail.html?slug=sosialisasi-asi-eksklusif" class="min-h-[44px] inline-flex items-center gap-2 text-light-primary font-body text-label-lg hover:text-light-secondary transition-colors duration-state-change">
+                  <span>Lihat Detail</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+                </a>
+              </footer>
+            </article>
+
+            <article class="bg-light-surface-container rounded-xl overflow-hidden border border-light-outline-variant shadow-[0_10px_30px_rgba(48,37,32,0.07)] flex flex-col justify-between h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+              <div>
+                <img src="assets/images/ks-pemeriksaan-gratis.png" alt="Pemeriksaan Kesehatan Gratis bagi warga sekitar kampus AKBIS" class="w-full h-64 object-cover" loading="lazy">
+                <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm">Layanan Komunitas</span>
+                    <span class="inline-flex items-center gap-2 font-body text-label-sm text-light-on-surface-variant tabular-nums">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-calendar-days" aria-hidden="true" focusable="false" data-icon="calendar-days"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></svg>
+                      <span>12 Desember 2026</span>
+                    </span>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Pemeriksaan Kesehatan Gratis</h3>
+                  <div class="inline-flex items-center gap-2 text-light-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-map-pin" aria-hidden="true" focusable="false" data-icon="map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>
+                    <span class="font-body text-label-sm">Halaman Kampus AKBIS Bina Sehat</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">Pemeriksaan tekanan darah, kadar hemoglobin, gula darah sewaktu, dan konsultasi kesehatan reproduksi bagi warga sekitar.</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-label-sm text-light-on-surface-variant">120 Warga Terlayani</span>
+                <a href="pengabdian-detail.html?slug=pemeriksaan-kesehatan-gratis" class="min-h-[44px] inline-flex items-center gap-2 text-light-primary font-body text-label-lg hover:text-light-secondary transition-colors duration-state-change">
+                  <span>Lihat Detail</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+                </a>
+              </footer>
+            </article>
+          </div>
+
+          <div class="flex justify-center pt-gutter-sm">
+            <a href="pengabdian.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-md rounded bg-light-secondary text-light-on-secondary font-body text-label-lg shadow-[0_6px_20px_rgba(112,72,61,0.2)] hover:bg-light-primary transition-colors duration-state-change">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-heart-handshake" aria-hidden="true" focusable="false" data-icon="heart-handshake"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" /> <path d="m18 15-2-2" /> <path d="m15 18-2-2" /></svg>
+              <span>Lihat Semua Kegiatan</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BERITA TERKINI & PENGUMUMAN -->
+      <section id="berita" data-spy-target="informasi" class="bg-light-surface py-section-lg">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <span class="font-body text-label-lg text-light-primary">Kabar Kampus</span>
+                <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Berita Terkini</h2>
+              </div>
+              <a href="berita.html" class="inline-flex items-center gap-2 font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+                <span>Lihat Semua Berita</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <article class="bg-light-surface-container rounded-lg p-gutter-md border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md h-full transition-transform duration-state-change hover:-translate-y-0.5">
+                <a href="berita-detail.html?slug=wisuda-angkat-sumpah-profesi-84-bidan-baru" class="block rounded-md overflow-hidden" tabindex="-1" aria-hidden="true">
+                  <img src="assets/images/berita-wisuda.png" alt="Wisuda dan Angkat Sumpah Lulusan AKBIS" class="w-full h-40 object-cover" loading="lazy">
+                </a>
+                <div class="flex flex-col gap-2 px-gutter-xs pb-gutter-xs flex-1">
+                  <span class="font-body text-label-sm text-light-primary tabular-nums">18 Desember 2026</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">
+                    <a href="berita-detail.html?slug=wisuda-angkat-sumpah-profesi-84-bidan-baru" class="hover:text-light-primary transition-colors">Wisuda &amp; Angkat Sumpah Profesi 84 Bidan Baru</a>
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">Lulusan angkatan XXII resmi menyandang gelar Ahli Madya Kebidanan dan siap bertugas di fasilitas kesehatan daerah.</p>
+                  <a href="berita-detail.html?slug=wisuda-angkat-sumpah-profesi-84-bidan-baru" class="mt-auto pt-gutter-xs inline-flex items-center gap-2 font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors">
+                    <span>Baca Selengkapnya</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="bg-light-surface-container rounded-lg p-gutter-md border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md h-full transition-transform duration-state-change hover:-translate-y-0.5">
+                <a href="berita-detail.html?slug=seminar-nasional-asuhan-kebidanan-berkelanjutan" class="block rounded-md overflow-hidden" tabindex="-1" aria-hidden="true">
+                  <img src="assets/images/berita-seminar.png" alt="Seminar Ilmiah Kesehatan Ibu dan Neonatal AKBIS" class="w-full h-40 object-cover" loading="lazy">
+                </a>
+                <div class="flex flex-col gap-2 px-gutter-xs pb-gutter-xs flex-1">
+                  <span class="font-body text-label-sm text-light-primary tabular-nums">09 Desember 2026</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">
+                    <a href="berita-detail.html?slug=seminar-nasional-asuhan-kebidanan-berkelanjutan" class="hover:text-light-primary transition-colors">Seminar Nasional Asuhan Kebidanan Berkelanjutan</a>
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">Menghadirkan pakar kesehatan maternal untuk membahas pendampingan kehamilan berisiko di layanan primer.</p>
+                  <a href="berita-detail.html?slug=seminar-nasional-asuhan-kebidanan-berkelanjutan" class="mt-auto pt-gutter-xs inline-flex items-center gap-2 font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors">
+                    <span>Baca Selengkapnya</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+                  </a>
+                </div>
+              </article>
+
+              <article class="bg-light-surface-container rounded-lg p-gutter-md border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md h-full transition-transform duration-state-change hover:-translate-y-0.5">
+                <a href="berita-detail.html?slug=perluasan-mitra-lahan-praktik-klinik-rsud" class="block rounded-md overflow-hidden" tabindex="-1" aria-hidden="true">
+                  <img src="assets/images/berita-kerjasama.png" alt="Penandatanganan Kerjasama Lahan Praktik Rumah Sakit" class="w-full h-40 object-cover" loading="lazy">
+                </a>
+                <div class="flex flex-col gap-2 px-gutter-xs pb-gutter-xs flex-1">
+                  <span class="font-body text-label-sm text-light-primary tabular-nums">28 November 2026</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">
+                    <a href="berita-detail.html?slug=perluasan-mitra-lahan-praktik-klinik-rsud" class="hover:text-light-primary transition-colors">Perluasan Mitra Lahan Praktik Klinik di RSUD</a>
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed">AKBIS menandatangani nota kesepahaman dengan tiga rumah sakit rujukan untuk memperkuat pengalaman klinis mahasiswi.</p>
+                  <a href="berita-detail.html?slug=perluasan-mitra-lahan-praktik-klinik-rsud" class="mt-auto pt-gutter-xs inline-flex items-center gap-2 font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors">
+                    <span>Baca Selengkapnya</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="pengumuman" data-spy-target="informasi" class="lg:col-span-4 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-2">
+              <span class="font-body text-label-lg text-light-primary">Papan Informasi</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Pengumuman</h2>
+            </div>
+
+            <div class="bg-light-surface-container rounded-xl border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] divide-y divide-light-outline-variant">
+              <a href="pengumuman.html#pengumuman-1" class="p-gutter-lg flex flex-col gap-2 hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-block w-2 h-2 rounded-full bg-primary-terracotta" aria-hidden="true"></span>
+                  <span class="font-body text-label-sm text-light-primary tabular-nums">21 Desember 2026</span>
+                </div>
+                <h3 class="font-headline text-title-md text-light-on-surface">Penerimaan Mahasiswa Baru Gelombang II TA 2027/2028</h3>
+              </a>
+
+              <a href="pengumuman.html#pengumuman-2" class="p-gutter-lg flex flex-col gap-2 hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">15 Desember 2026</span>
+                <h3 class="font-headline text-title-md text-light-on-surface">Jadwal Pembekalan Praktik Klinik Kebidanan Semester V</h3>
+              </a>
+
+              <a href="pengumuman.html#pengumuman-3" class="p-gutter-lg flex flex-col gap-2 hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">04 Desember 2026</span>
+                <h3 class="font-headline text-title-md text-light-on-surface">Pengumuman Penerima Beasiswa Yayasan Bina Sehat</h3>
+              </a>
+
+              <a href="pengumuman.html#pengumuman-4" class="p-gutter-lg flex flex-col gap-2 hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">25 November 2026</span>
+                <h3 class="font-headline text-title-md text-light-on-surface">Kalender Akademik &amp; Batas Pengisian KRS Semester Genap</h3>
+              </a>
+            </div>
+
+            <a href="pengumuman.html" class="self-start inline-flex items-center gap-2 font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+              <span>Lihat Semua Pengumuman</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-button lucide lucide-arrow-right" aria-hidden="true" focusable="false" data-icon="arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
+            </a>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="kontak" class="bg-light-secondary text-light-on-secondary pt-section-lg pb-gutter-xl">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline">
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded-md bg-light-surface flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 4L6 9.5V17.5C6 25.1 11.1 31.8 18 33.5C24.9 31.8 30 25.1 30 17.5V9.5L18 4Z" stroke="#B85C4B" stroke-width="2" fill="#FFF5EB"></path>
+              <path d="M18 11C15.8 11 14 12.8 14 15C14 17.5 18 22 18 22C18 22 22 17.5 22 15C22 12.8 20.2 11 18 11Z" fill="#B85C4B"></path>
+              <path d="M12.5 24.5C14.2 26.2 16 27 18 27C20 27 21.8 26.2 23.5 24.5" stroke="#70483D" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-headline text-title-lg text-light-on-secondary">Akademi Kebidanan Bina Sehat</span>
+                <span class="font-body text-label-sm text-light-primary-container">Pendidikan Vokasi Kebidanan</span>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-light-on-secondary max-w-sm text-pretty">
+              Mencetak bidan yang kompeten secara klinis, berintegritas moral, serta hadir mendampingi kesehatan ibu dan anak di tengah masyarakat.
+            </p>
+            <p class="font-body text-label-sm text-light-primary-container">Mewujudkan Bidan Profesional, Peduli, dan Berintegritas.</p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-md text-light-on-secondary">Navigasi</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li><a href="index.html" class="font-body text-body-md text-light-on-secondary hover:text-light-primary-container transition-colors duration-state-change">Beranda</a></li>
+              <li><a href="profil.html" class="font-body text-body-md text-light-on-secondary hover:text-light-primary-container transition-colors duration-state-change">Profil &amp; Visi Misi</a></li>
+              <li><a href="program-studi.html" class="font-body text-body-md text-light-on-secondary hover:text-light-primary-container transition-colors duration-state-change">Program Studi D3 Kebidanan</a></li>
+              <li><a href="fasilitas.html" class="font-body text-body-md text-light-on-secondary hover:text-light-primary-container transition-colors duration-state-change">Fasilitas Kampus</a></li>
+              <li><a href="berita.html" class="font-body text-body-md text-light-on-secondary hover:text-light-primary-container transition-colors duration-state-change">Berita</a></li>
+              <li><a href="pengumuman.html" class="font-body text-body-md text-light-on-secondary hover:text-light-primary-container transition-colors duration-state-change">Pengumuman</a></li>
+              <li><a href="pengabdian.html" class="font-body text-body-md text-light-on-secondary hover:text-light-primary-container transition-colors duration-state-change">Pengabdian Masyarakat</a></li>
+              <li><a href="kontak.html" class="font-body text-body-md text-light-on-secondary hover:text-light-primary-container transition-colors duration-state-change">Kontak</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-md text-light-on-secondary">Hubungi Kami</h3>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-card lucide lucide-map-pin" aria-hidden="true" focusable="false" data-icon="map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>
+                <span class="font-body text-body-md text-light-on-secondary">Jl. Kesehatan No. 48, Sinduadi, Mlati, Sleman, DI Yogyakarta 55284</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-card lucide lucide-phone" aria-hidden="true" focusable="false" data-icon="phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                <a href="tel:+62274552819" class="font-body text-body-md text-light-on-secondary tabular-nums hover:text-light-primary-container transition-colors">(0274) 552-819</a>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-card lucide lucide-mail" aria-hidden="true" focusable="false" data-icon="mail"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                <a href="mailto:info@akbisbinasehat.ac.id" class="font-body text-body-md text-light-on-secondary hover:text-light-primary-container transition-colors break-all">info@akbisbinasehat.ac.id</a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md pt-gutter-xs" aria-label="Tautan Media Sosial">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram AKBIS" class="w-9 h-9 rounded-full bg-light-surface/15 text-light-on-secondary border border-light-outline flex items-center justify-center hover:bg-light-surface/25 transition-colors duration-state-change"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg></a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook AKBIS" class="w-9 h-9 rounded-full bg-light-surface/15 text-light-on-secondary border border-light-outline flex items-center justify-center hover:bg-light-surface/25 transition-colors duration-state-change"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"></path></svg></a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube AKBIS" class="w-9 h-9 rounded-full bg-light-surface/15 text-light-on-secondary border border-light-outline flex items-center justify-center hover:bg-light-surface/25 transition-colors duration-state-change"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"></path></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <p class="font-body text-label-sm text-light-on-secondary">© 2026 Akademi Kebidanan Bina Sehat. Hak Cipta Dilindungi.</p>
+          <p class="font-body text-label-sm text-light-primary-container">Terakreditasi LAM-PTKes • Yogyakarta, Indonesia</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

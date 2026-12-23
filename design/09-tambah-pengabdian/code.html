@@ -1,0 +1,582 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Pengabdian — Akademi Kebidanan Bina Sehat (AKBIS)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-terracotta': '#B85C4B',
+        'secondary-warm-brown': '#70483D',
+        'accent-peach': '#F3C6B8',
+        'background-cream': '#FFF5EB',
+        'surface-white': '#FFFFFF',
+        'text-dark-brown': '#302520',
+        'terracotta-deep': '#994435',
+        'terracotta-soft': '#FFEDE9',
+        'peach-soft': '#FFEDE8',
+        'warm-border': '#EAE1D7',
+        'muted-brown': '#645D56',
+        'light-primary': '#994435',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F3C6B8',
+        'light-on-primary-container': '#3F0300',
+        'light-secondary': '#70483D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE8',
+        'light-on-secondary-container': '#302520',
+        'light-surface': '#FFF5EB',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#F9EFE5',
+        'light-on-surface': '#302520',
+        'light-on-surface-variant': '#645D56',
+        'light-outline': '#978F87',
+        'light-outline-variant': '#EAE1D7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"Lora"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex w-full overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-on-surface/50 lg:hidden" aria-hidden="true"></div>
+
+    <!-- SIDEBAR (WARM BROWN #70483D) -->
+    <aside id="admin-sidebar" aria-label="Navigasi Panel Administrator" class="fixed inset-y-0 left-0 z-50 w-[264px] shrink-0 bg-light-secondary text-light-on-secondary border-r border-light-outline flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- AKBIS Logo & Close (Mobile) -->
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline">
+          <a href="../beranda-akbis-revisi/BerandaAKBISRevisi.html" class="flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary-container rounded">
+            <div class="w-10 h-10 rounded-md bg-light-surface flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M18 4L6 9.5V17.5C6 25.1 11.1 31.8 18 33.5C24.9 31.8 30 25.1 30 17.5V9.5L18 4Z" stroke="#B85C4B" stroke-width="2" fill="#FFF5EB"></path>
+                <path d="M18 11C15.8 11 14 12.8 14 15C14 17.5 18 22 18 22C18 22 22 17.5 22 15C22 12.8 20.2 11 18 11Z" fill="#B85C4B"></path>
+                <path d="M12.5 24.5C14.2 26.2 16 27 18 27C20 27 21.8 26.2 23.5 24.5" stroke="#70483D" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-light-on-secondary leading-tight" data-design-text-token="title-md">AKBIS Bina Sehat</span>
+              <span class="font-body text-label-sm text-light-primary-container" data-design-text-token="label-sm">Panel Administrator</span>
+            </div>
+          </a>
+
+          <button id="sidebar-close" type="button" aria-label="Tutup menu sidebar" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-secondary hover:bg-light-surface/15 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Menu Admin">
+          <a href="../dashboard-admin/DashboardAdmin.html" class="min-h-[44px] flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-secondary hover:bg-light-surface/15 font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg text-light-primary-container shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">Dashboard</span>
+          </a>
+
+          <a href="../dashboard-admin/DashboardAdmin.html#profil-institusi" class="min-h-[44px] flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-secondary hover:bg-light-surface/15 font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg text-light-primary-container shrink-0" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="body-md">Profil Institusi</span>
+          </a>
+
+          <a href="../dashboard-admin/DashboardAdmin.html#program-studi" class="min-h-[44px] flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-secondary hover:bg-light-surface/15 font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg text-light-primary-container shrink-0" aria-hidden="true">school</span>
+            <span data-design-text-token="body-md">Program Studi</span>
+          </a>
+
+          <a href="../dashboard-admin/DashboardAdmin.html#fasilitas" class="min-h-[44px] flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-secondary hover:bg-light-surface/15 font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg text-light-primary-container shrink-0" aria-hidden="true">apartment</span>
+            <span data-design-text-token="body-md">Fasilitas</span>
+          </a>
+
+          <a href="../dashboard-admin/DashboardAdmin.html#berita-terbaru" class="min-h-[44px] flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-secondary hover:bg-light-surface/15 font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg text-light-primary-container shrink-0" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="body-md">Berita</span>
+          </a>
+
+          <a href="../dashboard-admin/DashboardAdmin.html#pengumuman-terbaru" class="min-h-[44px] flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-secondary hover:bg-light-surface/15 font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg text-light-primary-container shrink-0" aria-hidden="true">campaign</span>
+            <span data-design-text-token="body-md">Pengumuman</span>
+          </a>
+
+          <a href="../kelola-pengabdian/KelolaPengabdian.html" aria-current="page" class="min-h-[44px] flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-body text-label-lg shadow-[0_4px_12px_rgba(48,37,32,0.12)]">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">volunteer_activism</span>
+            <span data-design-text-token="label-lg">Pengabdian Masyarakat</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Utility Links -->
+      <div class="p-gutter-lg pt-gutter-md border-t border-light-outline flex flex-col gap-gutter-xs">
+        <a href="../beranda-akbis-revisi/BerandaAKBISRevisi.html" class="min-h-[44px] flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-secondary hover:bg-light-surface/15 font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg text-light-primary-container shrink-0" aria-hidden="true">public</span>
+          <span data-design-text-token="body-md">Lihat Website</span>
+        </a>
+
+        <a href="../login-admin/LoginAdmin.html" class="min-h-[44px] flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-primary-container hover:bg-light-surface/15 font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT SHELL -->
+    <div id="form-top" class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOPBAR -->
+      <header class="sticky top-0 z-30 bg-light-surface-container border-b border-light-outline-variant shadow-[0_4px_20px_rgba(48,37,32,0.04)]">
+        <div class="px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <!-- Sidebar Toggle -->
+            <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="admin-sidebar" aria-label="Buka atau tutup sidebar" class="inline-flex items-center justify-center w-11 h-11 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+            </button>
+
+            <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs flex-wrap min-w-0">
+              <a href="../dashboard-admin/DashboardAdmin.html" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-sm">Panel Admin</a>
+              <span class="font-body text-label-sm text-light-outline" aria-hidden="true">/</span>
+              <a href="../kelola-pengabdian/KelolaPengabdian.html" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-sm">Pengabdian Masyarakat</a>
+              <span class="font-body text-label-sm text-light-outline" aria-hidden="true">/</span>
+              <span aria-current="page" class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">Tambah Kegiatan</span>
+            </nav>
+          </div>
+
+          <!-- Administrator Profile & Profile Dropdown -->
+          <div class="relative shrink-0">
+            <button id="profile-menu-btn" type="button" aria-expanded="false" aria-controls="profile-dropdown" class="min-h-[44px] inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-secondary-container transition-colors duration-state-change">
+              <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-body text-label-sm shrink-0" data-design-text-token="label-sm">
+                AD
+              </div>
+              <div class="hidden sm:flex flex-col items-start text-left">
+                <span class="font-body text-label-sm text-light-on-surface leading-tight" data-design-text-token="label-sm">Administrator</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">admin@akbisbinasehat.ac.id</span>
+              </div>
+              <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <!-- Profile Dropdown -->
+            <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-56 rounded-lg bg-light-surface-container border border-light-outline-variant shadow-[0_14px_40px_rgba(48,37,32,0.12)] py-gutter-xs z-40">
+              <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant">
+                <p class="font-body text-label-sm text-light-on-surface" data-design-text-token="label-sm">Administrator AKBIS</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Super Admin Akademik</p>
+              </div>
+              <a href="../dashboard-admin/DashboardAdmin.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">dashboard</span>
+                <span>Dashboard</span>
+              </a>
+              <a href="../beranda-akbis-revisi/BerandaAKBISRevisi.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">public</span>
+                <span>Lihat Website</span>
+              </a>
+              <div class="border-t border-light-outline-variant mt-gutter-xs pt-gutter-xs">
+                <a href="../login-admin/LoginAdmin.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-label-lg text-light-primary hover:bg-terracotta-soft transition-colors duration-state-change" data-design-text-token="label-lg">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+                  <span>Keluar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1200px] w-full mx-auto">
+
+        <!-- PAGE HEADER & BACK LINK -->
+        <section aria-label="Header Tambah Kegiatan" class="flex flex-col gap-gutter-sm">
+          <a href="../kelola-pengabdian/KelolaPengabdian.html" class="self-start inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+            <span>Kembali ke Daftar Kegiatan</span>
+          </a>
+
+          <div class="bg-light-surface-container rounded-xl p-gutter-lg lg:p-gutter-xl border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-display text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Tambah Pengabdian Masyarakat
+              </h1>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Lengkapi formulir di bawah ini untuk menambahkan kegiatan pengabdian masyarakat baru.
+              </p>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-secondary font-body text-label-sm shrink-0" data-design-text-token="label-sm">
+              * Wajib diisi
+            </span>
+          </div>
+        </section>
+
+        <!-- VALIDATION SUMMARY EXAMPLE -->
+        <div id="validation-alert" role="alert" class="rounded-lg px-gutter-md py-gutter-sm bg-terracotta-soft border border-light-primary-container flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-lg text-light-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-label-lg text-light-primary" data-design-text-token="label-lg">Contoh Validasi Formulir</span>
+              <span id="validation-alert-text" class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">
+                Pastikan seluruh kolom bertanda (*) seperti Judul Kegiatan, Kategori, dan Tanggal Pelaksanaan telah diisi sebelum menyimpan.
+              </span>
+            </div>
+          </div>
+          <button type="button" id="dismiss-alert-btn" aria-label="Tutup pesan validasi" class="w-8 h-8 rounded-md inline-flex items-center justify-center text-light-primary hover:bg-light-surface/60 transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- SUCCESS FEEDBACK (Hidden by default, shown on valid submit) -->
+        <div id="save-success-alert" hidden role="status" class="rounded-lg px-gutter-md py-gutter-sm bg-light-secondary-container border border-light-outline-variant flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-lg text-light-secondary shrink-0" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-md text-light-on-secondary-container" data-design-text-token="body-md">
+            Kegiatan pengabdian masyarakat baru berhasil disimpan ke sistem AKBIS.
+          </span>
+        </div>
+
+        <!-- TWO-COLUMN FORM LAYOUT -->
+        <form id="pengabdian-form" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- LEFT COLUMN: MAIN DETAILS (7 cols on desktop) -->
+          <div class="lg:col-span-7 bg-light-surface-container rounded-xl p-gutter-lg lg:p-gutter-xl border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-light-on-surface pb-gutter-sm border-b border-light-outline-variant" data-design-text-token="title-lg">
+              Informasi Utama Kegiatan
+            </h2>
+
+            <!-- Judul Kegiatan -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="judul-kegiatan" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                Judul Kegiatan <span class="text-light-primary" aria-hidden="true">*</span>
+              </label>
+              <input id="judul-kegiatan" name="judul" type="text" required aria-required="true" placeholder="Contoh: Edukasi Kesehatan Ibu Hamil" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md border border-light-primary bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+              <p id="err-judul" class="font-body text-label-sm text-light-primary flex items-center gap-1" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">error_outline</span>
+                <span>Judul kegiatan wajib diisi (minimal 5 karakter).</span>
+              </p>
+            </div>
+
+            <!-- Kategori & Tanggal (2-col subgrid on sm+) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="kategori-kegiatan" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                  Kategori <span class="text-light-primary" aria-hidden="true">*</span>
+                </label>
+                <select id="kategori-kegiatan" name="kategori" required aria-required="true" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value>Pilih kategori kegiatan...</option>
+                  <option value="Edukasi Kesehatan">Edukasi Kesehatan</option>
+                  <option value="Pelayanan Kesehatan">Pelayanan Kesehatan</option>
+                  <option value="Kesehatan Ibu dan Anak">Kesehatan Ibu dan Anak</option>
+                  <option value="Penyuluhan Masyarakat">Penyuluhan Masyarakat</option>
+                </select>
+                <p id="err-kategori" hidden class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">
+                  Silakan pilih salah satu kategori kegiatan.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tanggal-pelaksanaan" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                  Tanggal Pelaksanaan <span class="text-light-primary" aria-hidden="true">*</span>
+                </label>
+                <input id="tanggal-pelaksanaan" name="tanggal" type="date" required aria-required="true" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                <p id="err-tanggal" hidden class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">
+                  Tanggal pelaksanaan wajib ditentukan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Lokasi & Penyelenggara -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="lokasi-kegiatan" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                  Lokasi Kegiatan <span class="text-light-primary" aria-hidden="true">*</span>
+                </label>
+                <input id="lokasi-kegiatan" name="lokasi" type="text" required aria-required="true" placeholder="Contoh: Balai Desa Banyuraden, Sleman" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+                <p id="err-lokasi" hidden class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">
+                  Lokasi kegiatan wajib diisi.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="penyelenggara" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                  Penyelenggara <span class="text-light-primary" aria-hidden="true">*</span>
+                </label>
+                <input id="penyelenggara" name="penyelenggara" type="text" required aria-required="true" placeholder="Contoh: LPPM &amp; HIMA Kebidanan AKBIS" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+                <p id="err-penyelenggara" hidden class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">
+                  Nama penyelenggara wajib diisi.
+                </p>
+              </div>
+            </div>
+
+            <!-- Deskripsi Kegiatan -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="deskripsi-kegiatan" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                Deskripsi Kegiatan <span class="text-light-primary" aria-hidden="true">*</span>
+              </label>
+              <textarea id="deskripsi-kegiatan" name="deskripsi" rows="6" required aria-required="true" placeholder="Tuliskan tujuan, sasaran peserta, materi penyuluhan, serta rangkaian pelaksanaan kegiatan..." class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary"></textarea>
+              <p id="err-deskripsi" hidden class="font-body text-label-sm text-light-primary" data-design-text-token="label-sm">
+                Deskripsi kegiatan wajib diisi minimal 20 karakter.
+              </p>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: MEDIA UPLOAD, STATUS & ACTIONS (5 cols on desktop) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+            <!-- Foto Kegiatan Card -->
+            <section aria-label="Unggah Foto Kegiatan" class="bg-light-surface-container rounded-xl p-gutter-lg border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-title-lg text-light-on-surface pb-gutter-sm border-b border-light-outline-variant" data-design-text-token="title-lg">
+                Foto Kegiatan <span class="text-light-primary" aria-hidden="true">*</span>
+              </h2>
+
+              <!-- Image Preview Box -->
+              <div class="relative aspect-video w-full rounded-lg border-2 border-dashed border-light-outline bg-light-surface overflow-hidden flex flex-col items-center justify-center text-center p-gutter-md">
+                <img id="foto-preview" src alt="Pratinjau foto kegiatan" hidden class="absolute inset-0 w-full h-full object-cover">
+                <div id="foto-placeholder" class="flex flex-col items-center gap-gutter-xs">
+                  <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_photo_alternate</span>
+                  </div>
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Belum ada foto dipilih</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pratinjau gambar akan tampil di sini</span>
+                </div>
+              </div>
+
+              <!-- Upload Input & Instructions -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="foto-kegiatan" class="min-h-[44px] w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-secondary bg-light-surface text-light-secondary hover:bg-light-secondary-container font-body text-label-lg cursor-pointer transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">upload</span>
+                  <span data-design-text-token="label-lg">Pilih Foto Kegiatan</span>
+                </label>
+                <input id="foto-kegiatan" name="foto" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+                <p id="foto-filename" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  Petunjuk: Format JPG, PNG, atau WEBP. Ukuran maksimal 2 MB. Rasio disarankan 16:9 (1200 × 675 px).
+                </p>
+              </div>
+            </section>
+
+            <!-- Status Publikasi & Submit Card -->
+            <section aria-label="Publikasi dan Simpan" class="bg-light-surface-container rounded-xl p-gutter-lg border border-light-outline-variant shadow-[0_8px_28px_rgba(48,37,32,0.06)] flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-title-lg text-light-on-surface pb-gutter-sm border-b border-light-outline-variant" data-design-text-token="title-lg">
+                Publikasi Kegiatan
+              </h2>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="status-publikasi" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                  Status Publikasi <span class="text-light-primary" aria-hidden="true">*</span>
+                </label>
+                <select id="status-publikasi" name="status" required aria-required="true" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="Draft" selected>Draft</option>
+                  <option value="Dipublikasikan">Dipublikasikan</option>
+                </select>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  Pilih “Draft” untuk menyimpan sementara atau “Dipublikasikan” agar langsung tayang di website.
+                </span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">save</span>
+                  <span data-design-text-token="label-lg">Simpan</span>
+                </button>
+
+                <a href="../kelola-pengabdian/KelolaPengabdian.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[44px] inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change" data-design-text-token="label-lg">
+                  Batal
+                </a>
+              </div>
+            </section>
+
+          </div>
+        </form>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (() => {
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const closeBtn = document.getElementById('sidebar-close');
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+
+      function openMobileSidebar() {
+        if (!sidebar || !backdrop || !toggleBtn) return;
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+        toggleBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeMobileSidebar() {
+        if (!sidebar || !backdrop || !toggleBtn) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', () => {
+          if (window.innerWidth < 1024) {
+            if (sidebar.classList.contains('-translate-x-full')) openMobileSidebar();
+            else closeMobileSidebar();
+          } else {
+            const isCollapsed = sidebar.classList.toggle('lg:hidden');
+            toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+          }
+        });
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeMobileSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024 && backdrop) backdrop.hidden = true;
+      });
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const willOpen = profileDropdown.hidden;
+          profileDropdown.hidden = !willOpen;
+          profileBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+        document.addEventListener('click', (event) => {
+          if (!profileDropdown.hidden && !profileDropdown.contains(event.target) && !profileBtn.contains(event.target)) {
+            profileDropdown.hidden = true;
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Dismiss validation alert
+      const validationAlert = document.getElementById('validation-alert');
+      const dismissAlertBtn = document.getElementById('dismiss-alert-btn');
+      if (dismissAlertBtn && validationAlert) {
+        dismissAlertBtn.addEventListener('click', () => {
+          validationAlert.hidden = true;
+        });
+      }
+
+      // Image Preview
+      const fotoInput = document.getElementById('foto-kegiatan');
+      const fotoPreview = document.getElementById('foto-preview');
+      const fotoPlaceholder = document.getElementById('foto-placeholder');
+      const fotoFilename = document.getElementById('foto-filename');
+
+      if (fotoInput && fotoPreview && fotoPlaceholder) {
+        fotoInput.addEventListener('change', () => {
+          const file = fotoInput.files && fotoInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            fotoPreview.src = e.target.result;
+            fotoPreview.hidden = false;
+            fotoPlaceholder.hidden = true;
+            if (fotoFilename) fotoFilename.textContent = `File terpilih: ${file.name}`;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Form Validation
+      const form = document.getElementById('pengabdian-form');
+      const saveSuccessAlert = document.getElementById('save-success-alert');
+
+      if (form) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const checks = [
+            { input: document.getElementById('judul-kegiatan'), err: document.getElementById('err-judul'), valid: (v) => v.trim().length >= 5 },
+            { input: document.getElementById('kategori-kegiatan'), err: document.getElementById('err-kategori'), valid: (v) => v.trim() !== '' },
+            { input: document.getElementById('tanggal-pelaksanaan'), err: document.getElementById('err-tanggal'), valid: (v) => v.trim() !== '' },
+            { input: document.getElementById('lokasi-kegiatan'), err: document.getElementById('err-lokasi'), valid: (v) => v.trim().length >= 3 },
+            { input: document.getElementById('penyelenggara'), err: document.getElementById('err-penyelenggara'), valid: (v) => v.trim().length >= 3 },
+            { input: document.getElementById('deskripsi-kegiatan'), err: document.getElementById('err-deskripsi'), valid: (v) => v.trim().length >= 20 }
+          ];
+
+          let allValid = true;
+          checks.forEach(({ input, err, valid }) => {
+            if (!input || !err) return;
+            const ok = valid(input.value || '');
+            err.hidden = ok;
+            input.classList.toggle('border-light-primary', !ok);
+            input.classList.toggle('border-light-outline-variant', ok);
+            if (!ok) allValid = false;
+          });
+
+          if (validationAlert) validationAlert.hidden = allValid;
+          if (saveSuccessAlert) saveSuccessAlert.hidden = !allValid;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
