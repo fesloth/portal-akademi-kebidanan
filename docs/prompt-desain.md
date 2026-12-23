@@ -1,4 +1,3 @@
-
 # PROMPT DESAIN GOOGLE STITCH
 ## Portal Akademi Kebidanan Bina Sehat (AKBIS)
 
@@ -312,3 +311,164 @@ Revision prompts will be recorded after reviewing
 the actual generated designs in Google Stitch.
 
 A minimum of two design revisions is required.
+
+## 8. Prompt Generate Beranda Pertama
+
+Act as a professional UI/UX designer specializing in
+higher education and healthcare institution websites.
+
+Create a complete desktop homepage at 1366 px for
+Akademi Kebidanan Bina Sehat (AKBIS), an Indonesian
+midwifery academy.
+
+DESIGN CONCEPT:
+Warm Terracotta, modern, elegant, natural, academic,
+professional, and human-centered.
+
+COLOR PALETTE:
+- Primary Terracotta: #B85C4B
+- Secondary Warm Brown: #70483D
+- Accent Peach: #F3C6B8
+- Background Cream: #FFF5EB
+- Surface White: #FFFFFF
+- Text Dark Brown: #302520
+
+TYPOGRAPHY:
+- Heading: Lora
+- Body: Poppins
+
+LANGUAGE:
+All visible website content must be in Indonesian.
+
+LAYOUT REQUIREMENTS:
+
+1. TOP BAR
+Contact information, email, and social media icons.
+
+2. NAVIGATION BAR
+AKBIS logo and institution name.
+Navigation: Beranda, Profil, Program Studi, Fasilitas,
+Informasi, Pengabdian Masyarakat, and Kontak.
+
+3. HERO SECTION
+Elegant split layout with large Lora typography on
+the left and realistic photography of Indonesian
+midwifery students on the right.
+
+Headline:
+"Mewujudkan Bidan Profesional, Peduli,
+dan Berintegritas."
+
+Supporting text:
+"Bersama membangun generasi tenaga kesehatan
+yang kompeten dan berdedikasi untuk masyarakat."
+
+Primary button: Jelajahi Kampus.
+Secondary button: Pengabdian Masyarakat.
+
+4. SAMBUTAN DIREKTUR
+Director portrait placeholder, welcome message,
+and Selengkapnya button.
+
+5. VISI DAN MISI
+Clean and elegant two-column layout.
+
+6. PROGRAM STUDI
+D3 Kebidanan program with an academic image,
+description, and detail button.
+
+7. FASILITAS
+Cards for Laboratorium Kebidanan, Perpustakaan,
+Ruang Praktik, and Ruang Kuliah.
+
+8. PENGABDIAN MASYARAKAT
+Make this section prominent because it is the
+main distinguishing module of this project.
+
+Display four activity cards:
+- Edukasi Kesehatan Ibu Hamil.
+- Pelayanan Posyandu Balita.
+- Sosialisasi ASI Eksklusif.
+- Pemeriksaan Kesehatan Gratis.
+
+Each card contains a photograph, category, title,
+date, location, short description, and detail button.
+
+Include a "Lihat Semua Kegiatan" button.
+
+9. BERITA TERKINI
+News cards with image, date, title, and summary.
+
+10. PENGUMUMAN
+Clean announcement list with dates and titles.
+
+11. FOOTER
+Institution identity, navigation links, contact
+information, social media, and copyright.
+
+VISUAL REQUIREMENTS:
+- Premium editorial academic website.
+- Generous whitespace and consistent spacing.
+- Rounded cards with subtle shadows.
+- Realistic Indonesian academic photography.
+- Clear visual hierarchy.
+- Accessible text contrast.
+- Minimal and consistent icons.
+- Avoid excessive gradients.
+- Avoid beauty clinic or commercial aesthetics.
+- Do not omit any required homepage section.
+
+Create a polished and complete desktop website
+homepage using the specified visual identity.
+
+## 9. Prompt Desain Mobile 360 px
+
+Create a responsive mobile version of the latest
+revised AKBIS homepage at exactly 360 px width.
+
+Create a new mobile screen without replacing
+the existing desktop design.
+
+Screen name: Beranda — AKBIS Mobile (360px).
+
+Preserve the existing design identity:
+- Warm Terracotta theme.
+- Terracotta: #B85C4B.
+- Warm Brown: #70483D.
+- Peach: #F3C6B8.
+- Cream: #FFF5EB.
+- White: #FFFFFF.
+- Dark Brown: #302520.
+- Heading font: Lora.
+- Body font: Poppins.
+
+Mobile requirements:
+1. Compact navbar with AKBIS logo and hamburger menu.
+2. Collapsible mobile navigation.
+3. Active navigation indicator.
+4. Hero section with vertically stacked content.
+5. Responsive hero image.
+6. Readable heading and paragraph sizes.
+7. Single-column layout for content cards.
+8. Responsive images without distortion.
+9. Comfortable spacing between sections.
+10. Touch-friendly buttons.
+11. Prominent Pengabdian Masyarakat section.
+12. Vertically stacked footer content.
+13. No horizontal overflow or clipped content.
+
+Preserve all homepage sections:
+- Hero.
+- Sambutan Direktur.
+- Visi dan Misi.
+- Program Studi.
+- Fasilitas.
+- Pengabdian Masyarakat.
+- Berita Terkini.
+- Pengumuman.
+- Footer.
+
+All visible content must remain in Indonesian.
+
+Maintain the same professional academic appearance
+as the latest revised desktop design.
