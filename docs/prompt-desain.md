@@ -472,3 +472,423 @@ All visible content must remain in Indonesian.
 
 Maintain the same professional academic appearance
 as the latest revised desktop design.
+
+## 10. Prompt Generate Halaman Pengabdian Masyarakat
+
+Create a new public page for Akademi Kebidanan
+Bina Sehat (AKBIS).
+
+Screen name: Pengabdian Masyarakat — AKBIS.
+
+Use the existing revised homepage and design system
+as the main visual reference.
+
+Do not replace or modify existing screens.
+
+DESIGN SYSTEM:
+- Theme: Warm Terracotta.
+- Primary: #B85C4B.
+- Secondary: #70483D.
+- Accent: #F3C6B8.
+- Background: #FFF5EB.
+- Surface: #FFFFFF.
+- Text: #302520.
+- Heading font: Lora.
+- Body font: Poppins.
+
+PAGE REQUIREMENTS:
+
+1. NAVBAR
+Reuse the existing AKBIS navbar.
+Set Pengabdian Masyarakat as the active menu
+with Terracotta text and underline.
+
+2. BREADCRUMB
+Beranda / Pengabdian Masyarakat.
+
+3. PAGE HERO
+Heading: Pengabdian Masyarakat.
+
+Description:
+"Wujud nyata kepedulian Akademi Kebidanan Bina Sehat
+dalam meningkatkan kualitas kesehatan masyarakat."
+
+Use an elegant editorial layout with relevant
+community healthcare photography.
+
+4. SEARCH AND FILTER
+- Search input: Cari kegiatan...
+- Category dropdown.
+- Filter button.
+- Reset filter button.
+
+Categories:
+- Semua Kategori.
+- Edukasi Kesehatan.
+- Pelayanan Kesehatan.
+- Kesehatan Ibu dan Anak.
+- Penyuluhan Masyarakat.
+
+5. COMMUNITY SERVICE GRID
+Create six activity cards:
+
+- Edukasi Kesehatan Ibu Hamil.
+- Pelayanan Posyandu Balita.
+- Sosialisasi ASI Eksklusif.
+- Pemeriksaan Kesehatan Gratis.
+- Penyuluhan Gizi Ibu dan Anak.
+- Edukasi Kesehatan Remaja.
+
+Each card must include:
+- Realistic activity photograph.
+- Category badge.
+- Activity title.
+- Event date.
+- Location.
+- Short description.
+- Lihat Detail button.
+
+Use three columns on desktop and one column
+on mobile.
+
+6. PAGINATION
+Include previous, page numbers, and next controls.
+
+7. FOOTER
+Reuse the existing homepage footer.
+
+RESPONSIVE REQUIREMENTS:
+- Desktop width: 1366 px.
+- Mobile width: 360 px.
+- No horizontal overflow.
+- Readable typography.
+- Consistent spacing and rounded cards.
+
+All visible content must use Indonesian language.
+
+Maintain a professional academic appearance.
+
+## 11. Prompt Generate Detail Pengabdian Masyarakat
+Create a new public community service detail page
+for Akademi Kebidanan Bina Sehat (AKBIS).
+
+Screen name: Detail Pengabdian — AKBIS.
+
+Use the existing Warm Terracotta design system
+and Pengabdian Masyarakat listing page as reference.
+
+Do not replace existing screens.
+
+TYPOGRAPHY:
+- Heading: Lora.
+- Body: Poppins.
+
+PAGE CONTENT:
+
+1. NAVBAR
+Reuse the existing AKBIS navbar.
+Set Pengabdian Masyarakat as the active menu.
+
+2. BREADCRUMB
+Beranda / Pengabdian Masyarakat / Detail Kegiatan.
+
+3. ACTIVITY HEADER
+Category: Edukasi Kesehatan.
+Title: Edukasi Kesehatan Ibu Hamil.
+Status: Selesai.
+
+4. FEATURED IMAGE
+Use a large realistic photograph of Indonesian
+midwifery students educating pregnant women.
+
+5. ACTIVITY INFORMATION
+Display a structured information card containing:
+- Tanggal Pelaksanaan.
+- Lokasi Kegiatan.
+- Penyelenggara.
+- Kategori.
+- Status Kegiatan.
+
+6. ACTIVITY DESCRIPTION
+Heading: Tentang Kegiatan.
+
+Provide a readable Indonesian article describing
+maternal health education, prenatal care,
+nutrition, and community participation.
+
+7. DOCUMENTATION GALLERY
+Heading: Dokumentasi Kegiatan.
+Display three relevant activity photographs.
+
+8. RELATED ACTIVITIES
+Heading: Kegiatan Lainnya.
+
+Display three related activity cards with
+image, title, category, and detail button.
+
+9. BACK BUTTON
+Kembali ke Daftar Kegiatan.
+
+10. FOOTER
+Reuse the existing homepage footer.
+
+Use the same Warm Terracotta colors, rounded cards,
+subtle shadows, generous whitespace, and typography.
+
+Create a responsive desktop layout at 1366 px
+and a mobile layout at 360 px.
+
+All visible content must use Indonesian language.
+
+## 12. Prompt Login Admin
+
+Create a new administrator login page for
+Akademi Kebidanan Bina Sehat (AKBIS).
+
+Screen name: Login Admin — AKBIS.
+
+Use the existing Warm Terracotta design system.
+Do not modify existing public screens.
+
+COLOR PALETTE:
+- Terracotta: #B85C4B
+- Warm Brown: #70483D
+- Peach: #F3C6B8
+- Cream: #FFF5EB
+- White: #FFFFFF
+- Dark Brown: #302520
+
+TYPOGRAPHY:
+- Heading: Lora.
+- Body: Poppins.
+
+Create an elegant split-screen login layout.
+
+LEFT SECTION:
+- AKBIS institutional identity.
+- Professional midwifery campus photography.
+- Warm Terracotta overlay.
+- Text: "Kelola Informasi, Wujudkan Pelayanan Terbaik."
+
+RIGHT SECTION:
+- AKBIS logo.
+- Heading: Selamat Datang.
+- Description: Masuk ke panel administrator AKBIS.
+- Email input.
+- Password input.
+- Show and hide password icon.
+- Ingat Saya checkbox.
+- Masuk button.
+- Kembali ke Beranda link.
+- Validation error message example.
+
+Create desktop 1366 px and responsive mobile 360 px
+layouts.
+
+All visible content must use Indonesian language.
+Keep the design clean, elegant, and professional.
+
+## 13. Prompt Dashboard Admin
+
+Create a new administrator dashboard for
+Akademi Kebidanan Bina Sehat (AKBIS).
+
+Screen name: Dashboard Admin — AKBIS.
+
+Use the existing Warm Terracotta design system,
+Lora headings, and Poppins body typography.
+
+Create a professional and functional admin dashboard
+with a desktop width of 1366 px.
+
+1. SIDEBAR
+Use Warm Brown (#70483D) as the sidebar background.
+
+Include AKBIS logo and navigation:
+- Dashboard.
+- Profil Institusi.
+- Program Studi.
+- Fasilitas.
+- Berita.
+- Pengumuman.
+- Pengabdian Masyarakat.
+- Lihat Website.
+- Keluar.
+
+Highlight the active menu with Terracotta or Peach.
+
+2. TOPBAR
+- Sidebar toggle.
+- Breadcrumb.
+- Administrator profile.
+- Profile dropdown.
+
+3. WELCOME SECTION
+Heading: Selamat Datang, Administrator.
+Description: Kelola informasi dan kegiatan AKBIS
+melalui panel administrator.
+
+4. STATISTICS CARDS
+- Total Berita: 12.
+- Total Pengumuman: 8.
+- Program Studi: 1.
+- Total Fasilitas: 4.
+- Pengabdian Masyarakat: 6.
+
+Use consistent icons and clean card layouts.
+
+5. QUICK ACTIONS
+- Tambah Berita.
+- Tambah Pengumuman.
+- Tambah Pengabdian.
+
+6. RECENT COMMUNITY SERVICES TABLE
+Columns:
+- Judul Kegiatan.
+- Kategori.
+- Tanggal.
+- Status.
+- Aksi.
+
+7. RECENT NEWS AND ANNOUNCEMENTS
+Display a compact list of recent content.
+
+8. RESPONSIVE DESIGN
+Create a collapsible sidebar for mobile.
+Avoid horizontal overflow on the page.
+Keep all content readable and accessible.
+
+Use Cream backgrounds, white cards, subtle shadows,
+rounded corners, and consistent spacing.
+
+All visible content must use Indonesian language.
+
+## 14. Prompt CRUD Pengabdian Masyarakat
+
+Create a new admin community service management page
+for Akademi Kebidanan Bina Sehat (AKBIS).
+
+Screen name: Kelola Pengabdian — AKBIS.
+
+Reuse the existing administrator dashboard sidebar,
+topbar, Warm Terracotta colors, Lora headings,
+and Poppins body typography.
+
+Set Pengabdian Masyarakat as the active sidebar menu.
+
+PAGE CONTENT:
+
+1. PAGE HEADER
+Title: Kelola Pengabdian Masyarakat.
+Description: Kelola seluruh kegiatan pengabdian
+masyarakat Akademi Kebidanan Bina Sehat.
+
+Primary button: + Tambah Kegiatan.
+
+2. STATISTICS
+- Total Kegiatan.
+- Dipublikasikan.
+- Draft.
+
+3. SEARCH AND FILTER
+- Cari kegiatan...
+- Category dropdown.
+- Publication status dropdown.
+- Filter button.
+- Reset button.
+
+4. DATA TABLE
+Columns:
+- No.
+- Foto.
+- Judul Kegiatan.
+- Kategori.
+- Tanggal.
+- Lokasi.
+- Status.
+- Aksi.
+
+Use six sample community service activities.
+
+Status badges:
+- Dipublikasikan.
+- Draft.
+
+Action buttons:
+- Lihat with eye icon.
+- Edit with pencil icon.
+- Hapus with trash icon.
+
+5. PAGINATION
+Include previous, page numbers, and next controls.
+
+6. DELETE CONFIRMATION MODAL
+Title: Hapus Kegiatan?
+Message: Apakah Anda yakin ingin menghapus kegiatan ini?
+Buttons: Batal and Hapus.
+
+7. NOTIFICATIONS
+Show examples of success and error notifications.
+
+8. RESPONSIVE REQUIREMENTS
+Desktop 1366 px and mobile 360 px.
+Use a responsive table container or mobile cards.
+
+All visible content must use Indonesian language.
+Maintain consistency with the existing admin dashboard.
+
+## 15. Prompt Tambah dan Edit Pengabdian
+
+Create two separate administrator form screens
+for Akademi Kebidanan Bina Sehat (AKBIS).
+
+Screen 1: Tambah Pengabdian — AKBIS.
+Screen 2: Edit Pengabdian — AKBIS.
+
+Reuse the existing admin sidebar and topbar.
+Maintain Warm Terracotta colors, Lora headings,
+and Poppins body typography.
+
+FORM FIELDS:
+- Judul Kegiatan (text input).
+- Kategori (dropdown).
+- Deskripsi Kegiatan (textarea).
+- Lokasi Kegiatan (text input).
+- Tanggal Pelaksanaan (date input).
+- Penyelenggara (text input).
+- Foto Kegiatan (image upload with preview).
+- Status Publikasi (dropdown).
+
+Category options:
+- Edukasi Kesehatan.
+- Pelayanan Kesehatan.
+- Kesehatan Ibu dan Anak.
+- Penyuluhan Masyarakat.
+
+Publication status options:
+- Draft.
+- Dipublikasikan.
+
+FORM REQUIREMENTS:
+- Clear labels.
+- Required field indicators.
+- Validation message examples.
+- Image upload instructions.
+- Image preview.
+- Simpan button.
+- Batal button.
+- Kembali ke Daftar Kegiatan link.
+
+For the add form, use empty input fields.
+
+For the edit form, use existing sample data from
+"Edukasi Kesehatan Ibu Hamil".
+
+Use a clean two-column form layout on desktop
+and a single-column layout on mobile.
+
+Desktop width: 1366 px.
+Mobile width: 360 px.
+
+All visible content must use Indonesian language.
+Do not modify existing screens.
