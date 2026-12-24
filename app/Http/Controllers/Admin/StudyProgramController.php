@@ -56,7 +56,7 @@ class StudyProgramController extends Controller
             if ($request->hasFile('image')) {
                 $newImage = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
                 if ($newImage === null) {
-                    return back()->withInput()->with('error', 'Gagal mengunggah foto program studi. Silakan coba lagi.');
+                    return back()->withInput()->with('error', $this->uploadErrorMessage('Gagal mengunggah foto program studi.'));
                 }
                 $data['image'] = $newImage;
             }
@@ -91,7 +91,7 @@ class StudyProgramController extends Controller
             if ($request->hasFile('image')) {
                 $newImage = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
                 if ($newImage === null) {
-                    return back()->withInput()->with('error', 'Gagal mengunggah foto program studi. Silakan coba lagi.');
+                    return back()->withInput()->with('error', $this->uploadErrorMessage('Gagal mengunggah foto program studi.'));
                 }
                 $data['image'] = $newImage;
             } elseif ($request->boolean('remove_image')) {

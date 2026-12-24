@@ -66,7 +66,7 @@ class FacilityController extends Controller
             if ($request->hasFile('image')) {
                 $newImage = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
                 if ($newImage === null) {
-                    return back()->withInput()->with('error', 'Gagal mengunggah foto fasilitas. Silakan coba lagi.');
+                    return back()->withInput()->with('error', $this->uploadErrorMessage('Gagal mengunggah foto fasilitas.'));
                 }
                 $data['image'] = $newImage;
             }
@@ -101,7 +101,7 @@ class FacilityController extends Controller
             if ($request->hasFile('image')) {
                 $newImage = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
                 if ($newImage === null) {
-                    return back()->withInput()->with('error', 'Gagal mengunggah foto fasilitas. Silakan coba lagi.');
+                    return back()->withInput()->with('error', $this->uploadErrorMessage('Gagal mengunggah foto fasilitas.'));
                 }
                 $data['image'] = $newImage;
             } elseif ($request->boolean('remove_image')) {

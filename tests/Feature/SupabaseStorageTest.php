@@ -2,13 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Models\CommunityService;
 use App\Models\News;
 use App\Models\User;
 use App\Services\Storage\ImageStorage;
+use App\Services\Storage\ImageStorageException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 /**
@@ -54,6 +57,43 @@ class SupabaseStorageTest extends TestCase
         return new UploadedFile($path, $name, 'image/png', null, true);
     }
 
+    private function validJpeg(string $name = 'berita.jpg'): UploadedFile
+    {
+        $image = imagecreatetruecolor(16, 16);
+        $path = tempnam(sys_get_temp_dir(), 'akbis_supabase_');
+        imagejpeg($image, $path);
+        imagedestroy($image);
+
+        return new UploadedFile($path, $name, 'image/jpeg', null, true);
+    }
+
+    private function validWebp(string $name = 'berita.webp'): UploadedFile
+    {
+        $image = imagecreatetruecolor(16, 16);
+        $path = tempnam(sys_get_temp_dir(), 'akbis_supabase_');
+        imagewebp($image, $path);
+        imagedestroy($image);
+
+        return new UploadedFile($path, $name, 'image/webp', null, true);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function servicePayload(array $overrides = []): array
+    {
+        return array_merge([
+            'title' => 'Edukasi Kesehatan Ibu Hamil Uji Storage',
+            'category' => 'Edukasi Kesehatan',
+            'description' => 'Kegiatan edukasi kesehatan ibu hamil untuk pengujian unggah gambar Supabase Storage.',
+            'location' => 'Balai Desa Sukamaju, Sleman',
+            'event_date' => '2026-12-24',
+            'organizer' => 'Prodi D3 Kebidanan AKBIS Bina Sehat',
+            'status' => 'published',
+            'image' => $this->validPng('kegiatan.png'),
+        ], $overrides);
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -94,7 +134,8 @@ class SupabaseStorageTest extends TestCase
                 && $request->url() === self::FAKE_URL.'/storage/v1/object/akbis-images/'.$news->image
                 && $request->hasHeader('apikey', self::FAKE_SECRET)
                 && $request->hasHeader('Authorization', 'Bearer '.self::FAKE_SECRET)
-                && $request->hasHeader('x-upsert', 'true');
+                && $request->hasHeader('x-upsert', 'true')
+                && $request->hasHeader('Content-Type', 'image/png');
         });
 
         $expectedUrl = self::FAKE_URL.'/storage/v1/object/public/akbis-images/'.$news->image;
@@ -264,5 +305,201 @@ class SupabaseStorageTest extends TestCase
             ->assertSessionHasErrors('image');
 
         Http::assertNothingSent();
+    }
+
+    public function test_upload_jpeg_mengirim_content_type_image_jpeg(): void
+    {
+        Http::fake([
+            '*' => Http::response(['Key' => 'akbis-images/berita/uji.jpg'], 200),
+        ]);
+
+        $admin = $this->makeAdmin();
+
+        $this->actingAs($admin)->post(route('admin.berita.store'), $this->newsPayload([
+            'title' => 'Berita Uji JPEG Supabase Storage',
+            'image' => $this->validJpeg(),
+        ]))->assertRedirect(route('admin.berita'))->assertSessionHas('success');
+
+        $news = News::query()->where('title', 'Berita Uji JPEG Supabase Storage')->firstOrFail();
+        $this->assertStringEndsWith('.jpg', $news->image);
+
+        Http::assertSent(function (Request $request) use ($news) {
+            return $request->method() === 'POST'
+                && $request->url() === self::FAKE_URL.'/storage/v1/object/akbis-images/'.$news->image
+                && $request->hasHeader('Content-Type', 'image/jpeg');
+        });
+    }
+
+    public function test_upload_webp_mengirim_content_type_image_webp(): void
+    {
+        if (! function_exists('imagewebp')) {
+            $this->markTestSkipped('Ekstensi GD tanpa dukungan WebP.');
+        }
+
+        Http::fake([
+            '*' => Http::response(['Key' => 'akbis-images/berita/uji.webp'], 200),
+        ]);
+
+        $admin = $this->makeAdmin();
+
+        $this->actingAs($admin)->post(route('admin.berita.store'), $this->newsPayload([
+            'title' => 'Berita Uji WEBP Supabase Storage',
+            'image' => $this->validWebp(),
+        ]))->assertRedirect(route('admin.berita'))->assertSessionHas('success');
+
+        $news = News::query()->where('title', 'Berita Uji WEBP Supabase Storage')->firstOrFail();
+        $this->assertStringEndsWith('.webp', $news->image);
+
+        Http::assertSent(function (Request $request) use ($news) {
+            return $request->method() === 'POST'
+                && $request->url() === self::FAKE_URL.'/storage/v1/object/akbis-images/'.$news->image
+                && $request->hasHeader('Content-Type', 'image/webp');
+        });
+    }
+
+    public function test_service_menolak_mime_tidak_didukung_dan_ukuran_lebih_dari_2_mb(): void
+    {
+        Http::fake();
+        $storage = app(ImageStorage::class);
+
+        try {
+            $storage->store(
+                UploadedFile::fake()->createWithContent('dokumen.txt', 'bukan gambar'),
+                'pengabdian'
+            );
+            $this->fail('MIME tidak didukung seharusnya ditolak.');
+        } catch (ImageStorageException $exception) {
+            $this->assertStringContainsString('Format gambar tidak didukung', $exception->getMessage());
+        }
+
+        try {
+            $storage->store(
+                UploadedFile::fake()->image('besar.png')->size(3000),
+                'pengabdian'
+            );
+            $this->fail('Berkas lebih dari 2 MB seharusnya ditolak.');
+        } catch (ImageStorageException $exception) {
+            $this->assertStringContainsString('melebihi batas maksimal 2 MB', $exception->getMessage());
+        }
+
+        Http::assertNothingSent();
+    }
+
+    public function test_http_400_supabase_dicatat_tersanitasi_dan_data_kegiatan_tidak_tersimpan(): void
+    {
+        config([
+            'supabase.secret_key' => 'eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.c2lnbmF0dXJl',
+        ]);
+
+        Log::spy();
+        Http::fake([
+            '*' => Http::response([
+                'statusCode' => '403',
+                'error' => 'Unauthorized',
+                'message' => 'JWS Protected Header is invalid for key '.self::FAKE_SECRET,
+            ], 400),
+        ]);
+
+        $admin = $this->makeAdmin();
+
+        $this->actingAs($admin)
+            ->from(route('admin.pengabdian.create'))
+            ->post(route('admin.pengabdian.store'), $this->servicePayload())
+            ->assertRedirect(route('admin.pengabdian.create'))
+            ->assertSessionHas('error', fn (string $message) => str_contains($message, 'Gagal mengunggah foto kegiatan')
+                && str_contains($message, 'menolak autentikasi')
+                && str_contains($message, 'SUPABASE_SECRET_KEY'));
+
+        $this->assertDatabaseMissing('community_services', [
+            'title' => 'Edukasi Kesehatan Ibu Hamil Uji Storage',
+        ]);
+        Log::shouldHaveReceived('warning')->withArgs(function (string $message, array $context) {
+            $encoded = json_encode($context) ?: '';
+
+            return str_contains($message, 'Supabase Storage gagal mengunggah gambar')
+                && ($context['status'] ?? null) === 400
+                && ($context['content_type'] ?? null) === 'image/png'
+                && str_contains($context['response'] ?? '', 'JWS Protected Header is invalid')
+                && str_contains($context['response'] ?? '', '[REDACTED_KEY]')
+                && ! str_contains($encoded, self::FAKE_SECRET)
+                && ! str_contains($encoded, 'eyJhbGciOiJIUzI1NiJ9');
+        })->once();
+    }
+
+    public function test_secret_key_berupa_url_ditolak_sebelum_request_dengan_pesan_jelas(): void
+    {
+        config([
+            'supabase.secret_key' => 'https://contoh-proyek.supabase.co/rest/v1/',
+        ]);
+
+        Log::spy();
+        Http::fake();
+
+        $admin = $this->makeAdmin();
+
+        $this->actingAs($admin)
+            ->from(route('admin.pengabdian.create'))
+            ->post(route('admin.pengabdian.store'), $this->servicePayload())
+            ->assertRedirect(route('admin.pengabdian.create'))
+            ->assertSessionHas('error', fn (string $message) => str_contains($message, 'SUPABASE_SECRET_KEY tidak valid')
+                && str_contains($message, 'berupa URL'));
+
+        $this->assertDatabaseMissing('community_services', [
+            'title' => 'Edukasi Kesehatan Ibu Hamil Uji Storage',
+        ]);
+        Http::assertNothingSent();
+
+        Log::shouldHaveReceived('warning')->withArgs(function (string $message, array $context) {
+            $encoded = json_encode($context) ?: '';
+
+            return str_contains($message, 'konfigurasi tidak valid')
+                && ($context['key_type'] ?? null) === 'url_like'
+                && ! str_contains($encoded, 'contoh-proyek.supabase.co')
+                && ! str_contains($encoded, 'rest/v1');
+        })->once();
+    }
+
+    public function test_secret_key_baru_mencoba_ulang_dengan_header_apikey_saja_saat_bearer_ditolak(): void
+    {
+        Http::fakeSequence('*')
+            ->push(['statusCode' => '403', 'error' => 'Unauthorized', 'message' => 'Invalid Compact JWS'], 400)
+            ->push(['Key' => 'akbis-images/berita/uji.png'], 200);
+
+        $admin = $this->makeAdmin();
+
+        $this->actingAs($admin)->post(route('admin.berita.store'), $this->newsPayload([
+            'title' => 'Berita Uji Fallback Header Supabase',
+            'image' => $this->validPng('fallback.png'),
+        ]))->assertRedirect(route('admin.berita'))->assertSessionHas('success');
+
+        $requests = Http::recorded()->map(fn (array $pair) => $pair[0])->values();
+
+        $this->assertCount(2, $requests);
+        $this->assertTrue($requests[0]->hasHeader('Authorization', 'Bearer '.self::FAKE_SECRET));
+        $this->assertFalse($requests[1]->hasHeader('Authorization'));
+        $this->assertTrue($requests[1]->hasHeader('apikey', self::FAKE_SECRET));
+        $this->assertTrue($requests[1]->hasHeader('Content-Type', 'image/png'));
+        $this->assertDatabaseHas('news', ['title' => 'Berita Uji Fallback Header Supabase']);
+    }
+
+    public function test_kegiatan_pengabdian_tersimpan_setelah_upload_supabase_berhasil(): void
+    {
+        Http::fake([
+            '*' => Http::response(['Key' => 'akbis-images/pengabdian/uji.png'], 200),
+        ]);
+
+        $admin = $this->makeAdmin();
+
+        $this->actingAs($admin)
+            ->post(route('admin.pengabdian.store'), $this->servicePayload())
+            ->assertRedirect(route('admin.pengabdian.index'))
+            ->assertSessionHas('success', 'Data kegiatan pengabdian masyarakat berhasil ditambahkan.');
+
+        $service = CommunityService::query()->where('title', 'Edukasi Kesehatan Ibu Hamil Uji Storage')->first();
+
+        $this->assertNotNull($service);
+        $this->assertSame('pengabdian', explode('/', $service->image)[0]);
+        $this->assertStringEndsWith('.png', $service->image);
+        $this->assertStringStartsWith(self::FAKE_URL.'/storage/v1/object/public/akbis-images/pengabdian/', $service->imageUrl());
     }
 }

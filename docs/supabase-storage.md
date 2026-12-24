@@ -58,19 +58,35 @@ ditampilkan dan dihapus dengan aman saat diganti.
   `isManaged`.
 - `app/Services/Storage/ImageStorageService.php` — memilih penyimpanan lokal
   (`Storage::disk('public')`) atau Supabase, membuat nama unik, membatasi folder,
-  memvalidasi ekstensi, dan melindungi aset bawaan (`assets/...`, URL penuh).
+  memvalidasi MIME/ekstensi (`image/jpeg`, `image/png`, `image/webp`) dan ukuran
+  maksimal 2 MB sebelum mengirim request, serta melindungi aset bawaan
+  (`assets/...`, URL penuh). Kegagalan dilempar sebagai `ImageStorageException`
+  dengan pesan aman untuk ditampilkan ke admin.
+- `app/Services/Storage/ImageStorageException.php` — exception dengan pesan
+  kesalahan yang aman (tanpa secret/token).
 - `app/Services/Storage/SupabaseStorageAdapter.php` — adapter REST API memakai
   Laravel HTTP Client:
   - Unggah: `POST {SUPABASE_URL}/storage/v1/object/{bucket}/{path}` dengan body
-    biner dan header `x-upsert: true`.
+    biner, `Content-Type` eksplisit (`image/jpeg`, `image/png`, atau
+    `image/webp`), dan header `x-upsert: true`.
   - Hapus: `DELETE {SUPABASE_URL}/storage/v1/object/{bucket}` dengan body
     `{"prefixes": ["<path>"]}`.
   - URL publik: `{SUPABASE_URL}/storage/v1/object/public/{bucket}/{path}`.
-  - Autentikasi server-side: header `apikey: <SUPABASE_SECRET_KEY>` dan
-    `Authorization: Bearer <SUPABASE_SECRET_KEY>` (kompatibel untuk secret key
-    baru `sb_secret_...` maupun legacy `service_role`). Key tidak pernah dikirim
-    ke frontend; yang tampil di halaman hanya URL publik.
-  - Kegagalan jaringan/HTTP dicatat ke log tanpa menyertakan secret key.
+  - Autentikasi server-side:
+    - Legacy `service_role` JWT (`eyJ...`): header `apikey` dan
+      `Authorization: Bearer <jwt>`.
+    - Secret key baru (`sb_secret_...`): header `apikey` dan
+      `Authorization: Bearer <key>`; bila gateway menolak Bearer, adapter
+      mencoba ulang dengan header `apikey` saja.
+    - Publishable key (`sb_publishable_...`), nilai kosong, nilai berbentuk URL,
+      atau format lain ditolak sebelum request dikirim dengan pesan jelas tanpa
+      membocorkan nilai key.
+  - Key tidak pernah dikirim ke frontend; yang tampil di halaman hanya URL publik.
+  - Kegagalan jaringan/HTTP dicatat ke Laravel Logs secara tersanitasi (status,
+    tipe konten, jumlah byte, jenis key, dan potongan respons penting seperti
+    `statusCode`, `code`, `error`, `message`) tanpa secret key/token. Respons
+    HTTP juga diterjemahkan menjadi pesan error yang spesifik untuk admin
+    (autentikasi, MIME, konflik, ukuran, gangguan server).
 - `app/Providers/AppServiceProvider.php` — binding singleton `ImageStorage` dan
   `SupabaseStorageAdapter`.
 - `app/Http/Controllers/Concerns/ManagesUploads.php` — helper controller
@@ -109,18 +125,23 @@ data.
 Pengujian otomatis tidak menggunakan kredensial atau bucket asli:
 
 - `tests/Feature/SupabaseStorageTest.php` memakai `Http::fake()` untuk menguji:
-  unggah ke Supabase (URL, header `apikey`/`Authorization`, body, path unik),
-  URL publik di halaman publik dan admin, secret key tidak muncul di halaman,
-  penggantian gambar (POST baru lalu DELETE objek lama), kegagalan unggah
-  (data dan gambar lama tetap, tidak ada DELETE), penghapusan data (DELETE
-  objek terkelola, aset bawaan tidak dihapus), konfigurasi kosong, serta
-  validasi tipe dan ukuran berkas.
+  unggah ke Supabase (URL, header `apikey`/`Authorization`, `Content-Type`
+  `image/png`/`image/jpeg`/`image/webp`, body, path unik), URL publik di halaman
+  publik dan admin, secret key tidak muncul di halaman, penggantian gambar (POST
+  baru lalu DELETE objek lama), kegagalan unggah (data dan gambar lama tetap,
+  tidak ada DELETE), penghapusan data (DELETE objek terkelola, aset bawaan tidak
+  dihapus), konfigurasi kosong, penolakan key berbentuk URL, fallback header
+  `apikey` saja untuk `sb_secret_...`, respons HTTP 400 Supabase yang dicatat
+  tersanitasi tanpa menyimpan data kegiatan, kegiatan pengabdian tersimpan
+  setelah upload sukses, serta validasi tipe/ukuran berkas di Form Request dan
+  service.
 - `tests/Feature/CommunityServiceAdminTest.php`,
   `tests/Feature/CommunityServicePublicTest.php`, dan
   `tests/Feature/PortalContentTest.php` memakai `Storage::fake('public')` untuk
   menguji penyimpanan lokal pada modul pengabdian, berita, program studi,
   fasilitas, dan sambutan direktur.
-- Hasil terakhir: `php artisan test` lulus **63 tes, 496 assertion**.
+- Hasil terakhir setelah perbaikan upload: `php artisan test` lulus
+  **70 tes, 536 assertion**.
 - `npm run build` sukses dengan Node v24 (tidak ada perubahan aset frontend
   pada integrasi ini).
 
@@ -133,6 +154,37 @@ Pengujian manual yang disarankan setelah mengisi kredensial asli:
 3. Ganti gambar, pastikan gambar lama terhapus dari bucket dan gambar baru tampil.
 4. Hapus data, pastikan objek gambar ikut terhapus.
 5. Uji unggah berkas bukan gambar dan berkas > 2 MB, pastikan ditolak.
+
+## 5.1 Pemecahan Masalah Upload HTTP 400
+
+Gejala: `Supabase Logs` menampilkan HTTP 400 pada
+`POST /storage/v1/object/akbis-images/...`, sementara akses GET bucket publik
+tetap HTTP 200. Bila respons berisi `JWS Protected Header is invalid`,
+`Invalid Compact JWS`, atau `headers must have required property 'authorization'`,
+penyebabnya hampir selalu nilai `SUPABASE_SECRET_KEY` yang salah, misalnya:
+
+- berisi URL proyek/endpoint (`https://<project-ref>.supabase.co/rest/v1/`)
+  alih-alih API key;
+- berisi publishable key (`sb_publishable_...`) alih-alih secret key;
+- key sudah dihapus/di-rotate;
+- nilai di Vercel berbeda dengan key yang valid di dashboard Supabase.
+
+Langkah perbaikan manual (tanpa menampilkan nilai rahasia):
+
+1. Buka Supabase Dashboard → Project Settings → API Keys.
+2. Salin secret key server-side (`sb_secret_...`) atau legacy `service_role`
+   JWT yang masih aktif.
+3. Perbarui `SUPABASE_SECRET_KEY` di `.env.supabase` (lokal) dan di
+   Environment Variables Vercel (Production & Preview), lalu redeploy.
+4. Pastikan `SUPABASE_URL` hanya berisi URL proyek
+   (`https://<project-ref>.supabase.co`), `SUPABASE_BUCKET=akbis-images`, dan
+   `FILESYSTEM_DISK=supabase`.
+5. Coba unggah ulang dari panel admin. Bila masih gagal, periksa Laravel Logs:
+   entri `Supabase Storage gagal mengunggah gambar` berisi status dan respons
+   tersanitasi (tanpa key) untuk diagnosis lanjutan.
+
+Jangan menonaktifkan RLS atau membuat policy tulis untuk publik; upload dan
+hapus tetap hanya lewat server dengan secret key.
 
 ## 6. Persiapan Deployment Vercel
 

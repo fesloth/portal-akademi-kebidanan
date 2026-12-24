@@ -45,7 +45,7 @@ class DirectorMessageController extends Controller
             if ($request->hasFile('image')) {
                 $newImage = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
                 if ($newImage === null) {
-                    return back()->withInput()->with('error', 'Gagal mengunggah foto direktur. Silakan coba lagi.');
+                    return back()->withInput()->with('error', $this->uploadErrorMessage('Gagal mengunggah foto direktur.'));
                 }
                 $data['image'] = $newImage;
             } elseif ($request->boolean('remove_image')) {

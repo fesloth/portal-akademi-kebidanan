@@ -53,7 +53,7 @@ bawaan Laravel dan sudah diverifikasi ada di PostgreSQL Supabase.
 |---|---|---|
 | `FILESYSTEM_DISK` | `supabase` | Upload gambar ke Supabase Storage |
 | `SUPABASE_URL` | `https://<project-ref>.supabase.co` | URL proyek Supabase |
-| `SUPABASE_SECRET_KEY` | `<secret-key>` | Rahasia server-side; jangan pernah dikirim ke browser |
+| `SUPABASE_SECRET_KEY` | `sb_secret_...` atau JWT `service_role` | Rahasia server-side; harus API key valid (bukan URL/publishable key); jangan pernah dikirim ke browser |
 | `SUPABASE_BUCKET` | `akbis-images` | Bucket public read |
 | `SUPABASE_STORAGE_TIMEOUT` | `30` (opsional) | Timeout HTTP dalam detik |
 

@@ -49,19 +49,42 @@ class ImageStorageService implements ImageStorage
      */
     private const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
 
+    /**
+     * Batas ukuran berkas maksimal 2 MB (sama dengan aturan validasi max:2048).
+     */
+    private const MAX_SIZE_BYTES = 2 * 1024 * 1024;
+
     public function __construct(private readonly SupabaseStorageAdapter $supabase) {}
 
+    /**
+     * @throws ImageStorageException bila berkas atau penyimpanan gagal diproses
+     */
     public function store(UploadedFile $file, string $directory): ?string
     {
         if (! $this->isAllowedDirectory($directory)) {
             Log::warning('Folder penyimpanan gambar tidak diizinkan.', ['directory' => $directory]);
 
-            return null;
+            throw new ImageStorageException('Folder penyimpanan gambar tidak diizinkan.');
+        }
+
+        $size = $file->getSize();
+        if ($size === false || $size > self::MAX_SIZE_BYTES) {
+            Log::warning('Ukuran gambar melebihi batas maksimal 2 MB.', [
+                'directory' => $directory,
+                'bytes' => $size === false ? null : $size,
+            ]);
+
+            throw new ImageStorageException('Ukuran gambar melebihi batas maksimal 2 MB.');
         }
 
         $extension = $this->resolveExtension($file);
         if ($extension === null) {
-            return null;
+            Log::warning('Format gambar tidak didukung.', [
+                'directory' => $directory,
+                'extension' => strtolower((string) $file->getClientOriginalExtension()),
+            ]);
+
+            throw new ImageStorageException('Format gambar tidak didukung. Gunakan JPG, JPEG, PNG, atau WEBP.');
         }
 
         // Nama berkas unik berbasis UUID mencegah bentrok antar-unggahan.
@@ -72,24 +95,30 @@ class ImageStorageService implements ImageStorage
             if ($this->usesSupabase()) {
                 $contents = file_get_contents($file->getRealPath());
                 if ($contents === false) {
-                    return null;
+                    throw new ImageStorageException('Berkas gambar tidak dapat dibaca. Silakan unggah ulang gambar.');
                 }
 
-                $mimeType = $file->getMimeType() ?: 'application/octet-stream';
+                $mimeType = $this->resolveMimeType($extension);
 
                 return $this->supabase->upload($path, $contents, $mimeType) ? $path : null;
             }
 
             $stored = Storage::disk('public')->putFileAs($directory, $file, $filename);
 
-            return $stored === false ? null : $path;
+            if ($stored === false) {
+                throw new ImageStorageException('Gambar gagal disimpan ke penyimpanan lokal.');
+            }
+
+            return $path;
+        } catch (ImageStorageException $exception) {
+            throw $exception;
         } catch (Throwable $exception) {
             Log::warning('Gagal menyimpan gambar konten.', [
                 'path' => $path,
                 'exception' => $exception::class,
             ]);
 
-            return null;
+            throw new ImageStorageException('Gambar gagal disimpan. Silakan coba lagi.');
         }
     }
 
@@ -207,5 +236,18 @@ class ImageStorageService implements ImageStorage
         $extension = strtolower((string) ($file->guessExtension() ?: $file->getClientOriginalExtension()));
 
         return in_array($extension, self::ALLOWED_EXTENSIONS, true) ? $extension : null;
+    }
+
+    /**
+     * MIME type eksplisit yang diterima Supabase Storage.
+     */
+    private function resolveMimeType(string $extension): string
+    {
+        return match ($extension) {
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'webp' => 'image/webp',
+            default => 'application/octet-stream',
+        };
     }
 }

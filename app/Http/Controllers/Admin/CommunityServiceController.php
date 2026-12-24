@@ -101,7 +101,7 @@ class CommunityServiceController extends Controller
         $path = $this->storeUploadedImage($request->file('image'), CommunityService::IMAGE_DIRECTORY);
 
         if ($path === null) {
-            return back()->withInput()->with('error', 'Gagal mengunggah foto kegiatan. Silakan coba lagi.');
+            return back()->withInput()->with('error', $this->uploadErrorMessage('Gagal mengunggah foto kegiatan.'));
         }
 
         $data['image'] = $path;
@@ -148,7 +148,7 @@ class CommunityServiceController extends Controller
             $newImage = $this->storeUploadedImage($request->file('image'), CommunityService::IMAGE_DIRECTORY);
 
             if ($newImage === null) {
-                return back()->withInput()->with('error', 'Gagal mengunggah foto kegiatan. Silakan coba lagi.');
+                return back()->withInput()->with('error', $this->uploadErrorMessage('Gagal mengunggah foto kegiatan.'));
             }
 
             $data['image'] = $newImage;
