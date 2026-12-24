@@ -1,58 +1,248 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <strong>Portal Akademi Kebidanan Bina Sehat (AKBIS)</strong><br>
+  <em>Mewujudkan Bidan Profesional, Peduli, dan Berintegritas.</em>
 </p>
 
-## About Laravel
+<p align="center">
+  <a href="https://portal-akademi-kebidanan.vercel.app">Website Production</a> ·
+  <a href="docs/PRD.md">PRD</a> ·
+  <a href="docs/final-checklist.md">Checklist Final</a> ·
+  <a href="docs/prompt-finalisasi.md">Prompt Finalisasi</a>
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Deskripsi Proyek
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Portal Akademi Kebidanan Bina Sehat (AKBIS) adalah website institusi berbasis Laravel yang menyediakan informasi kampus secara terpusat: profil institusi, sambutan direktur, visi dan misi, program studi, fasilitas, berita, pengumuman, kontak, serta modul khusus **Kegiatan Pengabdian Masyarakat**.
 
-## Learning Laravel
+Proyek ini merupakan tugas UAS mata kuliah **Interaksi Manusia dan Komputer (IMK)** dengan tema desain **Warm Terracotta** yang modern, hangat, humanis, dan responsif pada lebar 360 px (mobile) serta 1366 px (desktop).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Identitas Mahasiswa
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Keterangan | Data |
+|---|---|
+| Nama | Syahla Nur Azizah |
+| NIM | C030325053 |
+| Kelas | TI-3B |
+| Nomor Absen | 12 |
+| Program Studi | D3 Teknik Informatika |
+| Perguruan Tinggi | Politeknik Negeri Banjarmasin |
+| Mata Kuliah | Interaksi Manusia dan Komputer |
+| Nomor Proyek | 12 |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Link Deployment
 
-## Agentic Development
+- **Production:** <https://portal-akademi-kebidanan.vercel.app>
+- **Repository:** <https://github.com/fesloth/portal-akademi-kebidanan>
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Fitur Utama
 
-```bash
-composer require laravel/boost --dev
+### Halaman Publik
+- Hero, sambutan direktur, profil institusi, visi dan misi.
+- Program studi, fasilitas, berita (daftar dan detail), pengumuman.
+- Kontak dan footer informatif.
+- Navigasi responsif dengan hamburger menu pada perangkat mobile.
+- Seluruh halaman publik dapat diakses tanpa login.
 
-php artisan boost:install
+### Modul Khusus: Kegiatan Pengabdian Masyarakat
+- Daftar kegiatan yang telah dipublikasikan (foto, judul, kategori, lokasi, tanggal, penyelenggara).
+- Pencarian berdasarkan judul dan filter berdasarkan kategori.
+- Halaman detail kegiatan berdasarkan slug unik.
+- Hanya kegiatan berstatus `published` yang tampil di publik; data `draft` mengembalikan 404.
+- Admin dapat menambah, melihat, mengubah, menghapus kegiatan, mengunggah foto, dan mengatur status publikasi.
+
+### Panel Administrator
+- Login, logout, dan proteksi middleware `auth` + `admin`.
+- Dashboard statistik.
+- Pengelolaan profil institusi, sambutan direktur, dan visi-misi.
+- CRUD berita, pengumuman, program studi, fasilitas, dan pengabdian masyarakat.
+- Validasi formulir dan unggahan gambar (JPG/JPEG/PNG/WebP, maksimal 2 MB).
+- Konfirmasi sebelum menghapus data.
+
+## Tech Stack
+
+| Komponen | Teknologi |
+|---|---|
+| Backend | Laravel 13 (PHP ^8.3) |
+| Template | Blade |
+| Styling | Tailwind CSS 4 |
+| Interaksi | Alpine.js, Lucide Icons |
+| Build Tool | Vite 8 |
+| Database Lokal | MySQL (`db_akbis`) |
+| Database Online | PostgreSQL melalui Supabase |
+| Penyimpanan Gambar | Disk lokal (`public`) / Supabase Storage |
+| Deployment | Vercel Container Runtime (Docker + FrankenPHP) |
+| Version Control | Git dan GitHub |
+
+## Arsitektur Sistem
+
+### Lingkungan Lokal
+```text
+Browser → Laravel (public/index.php) → Controller → Eloquent → MySQL
+                                          ↓
+                                   Blade + Vite Assets
+                                          ↓
+                              storage/app/public (gambar lokal)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Lingkungan Production (Vercel)
+```text
+Browser → Vercel Container Runtime (Docker + FrankenPHP + Caddy)
+              ↓
+        Laravel 13 (PHP 8.4)
+              ├── PostgreSQL Supabase (data, session, cache)
+              └── Supabase Storage REST API (bucket akbis-images)
+```
 
-## Contributing
+- `Dockerfile` membangun aset Vite dengan Node 24 lalu menjalankan aplikasi pada FrankenPHP PHP 8.4 dengan ekstensi `pdo_pgsql`.
+- `Caddyfile` hanya menyajikan direktori `/app/public`.
+- `vercel.json` memakai Container Runtime dan mengarahkan seluruh path ke service `app`.
+- `bootstrap/app.php` mengaktifkan `trustProxies` agar HTTPS dan IP klien terbaca benar di balik proxy Vercel.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Struktur Folder
 
-## Code of Conduct
+```text
+portal-akademi-kebidanan/
+├── app/
+│   ├── Http/Controllers/          # Controller publik, admin, autentikasi
+│   ├── Http/Middleware/           # Middleware admin
+│   ├── Http/Requests/             # Validasi formulir
+│   ├── Models/                    # Model Eloquent
+│   ├── Services/Storage/          # Layanan penyimpanan gambar (lokal/Supabase)
+│   └── Support/                   # Helper data portal dan admin
+├── config/                        # Konfigurasi Laravel termasuk supabase.php
+├── database/
+│   ├── migrations/                # Migration kompatibel MySQL & PostgreSQL
+│   └── seeders/                   # Seeder data awal
+├── design/                        # Hasil ekspor desain Google Stitch (10 screen)
+├── docs/                          # PRD, prompt AI, dokumentasi teknis
+├── prototype/                     # Prototipe HTML + Tailwind + Alpine.js
+├── public/                        # Aset publik dan entry point
+├── resources/
+│   ├── css/                       # Design system Warm Terracotta
+│   ├── js/                        # Alpine.js, ikon, interaksi admin
+│   └── views/                     # Layout, komponen, halaman Blade
+├── routes/web.php                 # Routing publik dan admin
+├── screenshots/                   # Bukti pengerjaan dan pengujian
+├── tests/                         # Pengujian otomatis PHPUnit
+├── Dockerfile                     # Image produksi Vercel
+├── Caddyfile                      # Konfigurasi web server produksi
+├── vercel.json                    # Konfigurasi Container Runtime
+└── .env.example                   # Contoh variabel lingkungan tanpa rahasia
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Instalasi Lokal
 
-## Security Vulnerabilities
+Prasyarat: PHP 8.3+, Composer, Node.js 24, MySQL (Laragon/XAMPP), dan Git.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone https://github.com/fesloth/portal-akademi-kebidanan.git
+cd portal-akademi-kebidanan
 
-## License
+composer install
+npm install
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+cp .env.example .env
+php artisan key:generate
+
+# Buat database MySQL bernama db_akbis, sesuaikan kredensial di .env
+php artisan migrate --seed
+php artisan storage:link
+
+npm run build
+php artisan serve
+```
+
+Buka `http://127.0.0.1:8000`.
+
+Membuat atau mengatur ulang akun administrator secara aman:
+
+```bash
+php artisan admin:create
+```
+
+Seeder membuat akun `admin@akbisbinasehat.ac.id` dengan kata sandi acak yang tidak dicetak. Gunakan `admin:create` untuk menentukan kata sandi administrator.
+
+## Konfigurasi Database
+
+### Lokal (MySQL)
+```text
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_akbis
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### Online (PostgreSQL Supabase)
+```text
+DB_CONNECTION=pgsql
+DB_HOST=<host-postgres-supabase>
+DB_PORT=5432
+DB_DATABASE=postgres
+DB_USERNAME=<username>
+DB_PASSWORD=<password>
+DB_SSLMODE=require
+```
+
+Jalankan migrasi ke Supabase secara manual dari komputer lokal:
+
+```bash
+php artisan migrate --force --env=supabase
+```
+
+Jangan menjalankan `migrate:fresh` pada database produksi. Seluruh migration memakai Laravel Schema Builder tanpa raw SQL dan tanpa `ENUM` agar kompatibel dengan MySQL dan PostgreSQL.
+
+### Penyimpanan Gambar
+- Lokal: `FILESYSTEM_DISK=public` → `storage/app/public`.
+- Produksi: `FILESYSTEM_DISK=supabase`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_BUCKET=akbis-images`.
+- Detail: [docs/supabase-storage.md](docs/supabase-storage.md).
+
+## Penggunaan AI dalam Pengembangan
+
+### Google Stitch
+Desain antarmuka dibuat menggunakan **Google Stitch** dengan prompt pada `docs/prompt-desain.md` dan revisi pada `docs/revisi-desain.md`. Hasil ekspor berupa file HTML, screenshot, dan aset gambar tersimpan di folder `design/` (10 screen lengkap).
+
+### Antigravity IDE + MCP Stitch
+Koneksi MCP Stitch ke Antigravity IDE awalnya gagal karena autentikasi OAuth `mcp-remote` tidak mendukung *Dynamic Client Registration*. Masalah diatasi dengan membuat API Key Stitch dan mengatur `serverUrl` `https://stitch.googleapis.com/mcp` dengan header `X-Goog-Api-Key` pada konfigurasi MCP.
+
+Setelah terhubung, MCP berhasil mengambil daftar proyek dan metadata 10 screen. Namun pengunduhan file melalui MCP gagal karena error batas panjang frame JSON-RPC (`inbound JSON-RPC frame exceeded the configured maximum line length`) dan timeout (`context canceled`), serta objek `screenshot` tidak tersedia pada respons API. Karena itu seluruh desain diekspor **secara manual** melalui fitur **Export ZIP** Google Stitch Web UI, lalu diverifikasi dan ditempatkan di `design/`. Dokumentasi lengkap: `docs/prompt-antigravity.md` dan `design/README.md`.
+
+### OpenCode
+OpenCode digunakan sebagai asisten pengembangan untuk analisis workspace, konversi prototipe ke Blade, pembuatan backend Laravel, autentikasi, CRUD, pengujian, integrasi Supabase Storage, dan persiapan deployment. Model yang digunakan: `DeepSeek V4.1 Flash 1214 Free` melalui OpenCode API. Prompt dan catatan tahapan tersimpan di folder `docs/`.
+
+## Kendala dan Solusi
+
+| Kendala | Solusi |
+|---|---|
+| Error MCP Stitch (OAuth `mcp-remote` tidak mendukung DCR) | Menggunakan API Key Stitch dan konfigurasi header `X-Goog-Api-Key`. |
+| Pengunduhan desain via MCP gagal (batas frame JSON-RPC dan `context canceled`) | Ekspor ZIP manual dari Google Stitch Web UI ke folder `design/`. |
+| Kompatibilitas PHP | Proyek membutuhkan PHP ^8.3. Lokal memakai PHP 8.3.14 (Laragon), image Vercel memakai FrankenPHP PHP 8.4 dengan ekstensi `pdo_pgsql`. |
+| Kompatibilitas Node.js | Frontend memakai Vite 8 dan Tailwind CSS 4; build diuji dengan Node v24.19.0 dan image Docker memakai `node:24-alpine`. |
+| `APP_KEY` pada Vercel | `APP_KEY` dibuat dengan `php artisan key:generate --show` lalu disimpan di Environment Variables Vercel. Config cache tidak dibuat saat build image agar nilai runtime dapat dibaca. |
+| Koneksi PostgreSQL Supabase | Menggunakan `DB_CONNECTION=pgsql` dan `DB_SSLMODE=require`, migrasi dijalankan manual dengan `--env=supabase`, serta tabel `sessions` dan `cache` diverifikasi tersedia. |
+| Filesystem Vercel sementara | Gambar disimpan di Supabase Storage (bucket `akbis-images`); session dan cache memakai tabel database. |
+| Runtime `vercel-php` sudah diarsipkan | Deployment dipindahkan ke Container Runtime resmi Vercel dengan Docker + FrankenPHP. |
+
+## Dokumentasi dan Aset
+
+- [PRD](docs/PRD.md)
+- [Checklist Final](docs/final-checklist.md)
+- [Prompt Finalisasi](docs/prompt-finalisasi.md)
+- [Dokumentasi Database](docs/database.md)
+- [Deployment Vercel](docs/deployment-vercel.md)
+- [Environment Production](docs/environment-production.md)
+- [Supabase Storage](docs/supabase-storage.md)
+- [Dokumentasi Desain](design/README.md)
+- Prompt penggunaan AI: `docs/prompt-*.md`
+
+## Pengujian
+
+Hasil pemeriksaan terakhir (24 Desember 2026):
+
+- `php artisan test`: **63 tes lulus, 496 assertion**.
+- `npm run build`: **berhasil** dengan Vite 8 dan Node v24.19.0.
+- Seluruh halaman publik, halaman login admin, dan `/up` pada production mengembalikan HTTP **200**.
+- Detail kelengkapan dan daftar kekurangan: [docs/final-checklist.md](docs/final-checklist.md).
