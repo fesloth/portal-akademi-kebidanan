@@ -21,7 +21,7 @@ class FacilityController extends Controller
 
     private const PER_PAGE = 6;
 
-    private const IMAGE_DIR = 'facilities';
+    private const IMAGE_DIR = 'fasilitas';
 
     public function index(Request $request): View
     {
@@ -60,16 +60,21 @@ class FacilityController extends Controller
     {
         $data = $request->safe()->except(['image', 'remove_image']);
 
+        $newImage = null;
+
         try {
             if ($request->hasFile('image')) {
-                $path = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
-                if ($path === false) {
+                $newImage = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
+                if ($newImage === null) {
                     return back()->withInput()->with('error', 'Gagal mengunggah foto fasilitas. Silakan coba lagi.');
                 }
-                $data['image'] = $path;
+                $data['image'] = $newImage;
             }
             Facility::query()->create($data);
         } catch (Throwable $exception) {
+            if ($newImage !== null) {
+                $this->deleteUploadedImage($newImage, self::IMAGE_DIR);
+            }
             report($exception);
 
             return back()->withInput()->with('error', 'Gagal menyimpan fasilitas. Silakan coba lagi.');
@@ -95,7 +100,7 @@ class FacilityController extends Controller
         try {
             if ($request->hasFile('image')) {
                 $newImage = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
-                if ($newImage === false) {
+                if ($newImage === null) {
                     return back()->withInput()->with('error', 'Gagal mengunggah foto fasilitas. Silakan coba lagi.');
                 }
                 $data['image'] = $newImage;

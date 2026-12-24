@@ -2,14 +2,15 @@
 
 namespace App\Models\Concerns;
 
-use Illuminate\Support\Facades\Storage;
+use App\Services\Storage\ImageStorage;
 use Illuminate\Support\Str;
 
 /**
  * Helper gambar konten untuk model yang memiliki kolom "image".
  * - Aset bawaan ("assets/images/...") memakai folder public aplikasi.
  * - URL penuh dan path absolut dipakai apa adanya.
- * - Berkas unggahan admin memakai disk "uploads" (lokal / Supabase Storage).
+ * - Berkas unggahan admin diubah menjadi URL oleh layanan ImageStorage
+ *   (lokal /storage/... atau Supabase Storage public URL).
  */
 trait HasContentImage
 {
@@ -27,19 +28,16 @@ trait HasContentImage
             return asset($this->image);
         }
 
-        if (config('filesystems.disks.uploads.driver') === 'local') {
-            return asset('storage/'.$this->image);
-        }
+        $url = app(ImageStorage::class)->url($this->image);
 
-        return Storage::disk('uploads')->url($this->image);
+        return $url !== '' ? $url : asset($fallback ?? 'assets/images/hero-campus.png');
     }
 
     /**
-     * Gambar dikelola aplikasi (tersimpan di disk uploads) sehingga aman untuk dihapus.
+     * Gambar dikelola aplikasi (tersimpan di penyimpanan konten) sehingga aman untuk dihapus.
      */
     public function hasManagedImage(): bool
     {
-        return filled($this->image)
-            && ! Str::startsWith($this->image, ['assets/', 'http://', 'https://', '/']);
+        return app(ImageStorage::class)->isManaged($this->image);
     }
 }

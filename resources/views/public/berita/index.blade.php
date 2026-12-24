@@ -27,7 +27,7 @@
             <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
               <span class="inline-flex items-center gap-2 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-primary font-body text-label-sm">
                 <i data-lucide="calendar-days" class="icon icon-button"></i>
-                <span>Periode Akademik 2026/2027</span>
+                <span>Kabar terbaru dari kampus</span>
               </span>
             </div>
           </div>
@@ -36,8 +36,8 @@
               <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
                 <i data-lucide="megaphone" class="icon icon-feature"></i>
               </div>
-              <p class="font-headline text-title-lg text-light-on-surface leading-snug">Mewujudkan Bidan Profesional, Peduli, dan Berintegritas.</p>
-              <p class="font-body text-body-md text-light-on-surface-variant">Akademi Kebidanan Bina Sehat (AKBIS) — Pendidikan vokasi kebidanan di Yogyakarta.</p>
+              <p class="font-headline text-title-lg text-light-on-surface leading-snug">{{ $profile->tagline }}</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">{{ $profile->name }} ({{ $profile->short_name }}) — Pendidikan vokasi kebidanan di Yogyakarta.</p>
             </div>
           </div>
         </div>

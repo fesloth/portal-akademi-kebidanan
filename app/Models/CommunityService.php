@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasContentImage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -12,6 +12,8 @@ use Illuminate\Support\Str;
  */
 class CommunityService extends Model
 {
+    use HasContentImage;
+
     /**
      * Kategori kegiatan yang diizinkan pada formulir admin.
      */
@@ -28,14 +30,9 @@ class CommunityService extends Model
     public const STATUSES = ['draft', 'published'];
 
     /**
-     * Nama disk penyimpanan gambar kegiatan (lihat config/filesystems.php).
+     * Folder gambar kegiatan di dalam bucket/penyimpanan konten.
      */
-    public const IMAGE_DISK = 'uploads';
-
-    /**
-     * Folder tempat gambar kegiatan disimpan di dalam disk.
-     */
-    public const IMAGE_DIRECTORY = 'community-services';
+    public const IMAGE_DIRECTORY = 'pengabdian';
 
     protected $fillable = [
         'title',
@@ -75,37 +72,11 @@ class CommunityService extends Model
     /**
      * URL gambar kegiatan.
      * - Gambar bawaan ("assets/images/...") memakai aset publik aplikasi.
-     * - Gambar unggahan admin memakai URL disk "uploads" (/storage/... atau URL remote).
+     * - Gambar unggahan admin memakai URL dari layanan ImageStorage.
      */
     public function imageUrl(): string
     {
-        if (blank($this->image)) {
-            return asset('assets/images/ks-hero.png');
-        }
-
-        if (Str::startsWith($this->image, ['http://', 'https://', '/'])) {
-            return $this->image;
-        }
-
-        if (Str::startsWith($this->image, 'assets/')) {
-            return asset($this->image);
-        }
-
-        if (config('filesystems.disks.uploads.driver') === 'local') {
-            return asset('storage/'.$this->image);
-        }
-
-        return Storage::disk(self::IMAGE_DISK)->url($this->image);
-    }
-
-    /**
-     * Apakah gambar dikelola oleh aplikasi (tersimpan di disk uploads).
-     * Gambar bawaan di public/assets tidak dianggap dikelola agar tidak ikut terhapus.
-     */
-    public function hasManagedImage(): bool
-    {
-        return filled($this->image)
-            && ! Str::startsWith($this->image, ['assets/', 'http://', 'https://', '/']);
+        return $this->imageUrlFor('assets/images/ks-hero.png');
     }
 
     /**

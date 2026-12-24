@@ -2,26 +2,22 @@
 
 namespace App\Http\Controllers\Concerns;
 
+use App\Services\Storage\ImageStorage;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 /**
- * Helper unggah gambar konten admin ke disk "uploads".
- * Penggantian/penghapusan hanya menyentuh berkas di dalam folder modul,
- * sehingga aset bawaan public/assets/images tidak pernah ikut terhapus.
+ * Helper unggah gambar konten admin melalui layanan ImageStorage
+ * (lokal pada FILESYSTEM_DISK=public, Supabase Storage pada FILESYSTEM_DISK=supabase).
  */
 trait ManagesUploads
 {
-    protected function storeUploadedImage(UploadedFile $file, string $directory): string|false
+    protected function storeUploadedImage(UploadedFile $file, string $directory): ?string
     {
-        return $file->store($directory, 'uploads');
+        return app(ImageStorage::class)->store($file, $directory);
     }
 
     protected function deleteUploadedImage(?string $path, string $directory): void
     {
-        if (filled($path) && Str::startsWith($path, $directory.'/')) {
-            Storage::disk('uploads')->delete($path);
-        }
+        app(ImageStorage::class)->delete($path, $directory);
     }
 }

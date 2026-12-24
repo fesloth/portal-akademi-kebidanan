@@ -23,6 +23,11 @@
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
+        <!-- Pengujian default memakai penyimpanan lokal; Supabase diuji dengan Http::fake -->
+        <env name="FILESYSTEM_DISK" value="public"/>
+        <env name="SUPABASE_URL" value=""/>
+        <env name="SUPABASE_SECRET_KEY" value=""/>
+        <env name="SUPABASE_BUCKET" value="akbis-images"/>
         <!-- Database testing terpisah dari database lokal db_akbis -->
         <env name="DB_CONNECTION" value="mysql"/>
         <env name="DB_DATABASE" value="db_akbis_test"/>

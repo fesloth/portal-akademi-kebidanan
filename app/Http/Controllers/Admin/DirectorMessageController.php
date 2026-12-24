@@ -17,7 +17,7 @@ class DirectorMessageController extends Controller
 {
     use ManagesUploads;
 
-    private const IMAGE_DIR = 'director';
+    private const IMAGE_DIR = 'direktur';
 
     public function edit(): View
     {
@@ -44,7 +44,7 @@ class DirectorMessageController extends Controller
         try {
             if ($request->hasFile('image')) {
                 $newImage = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
-                if ($newImage === false) {
+                if ($newImage === null) {
                     return back()->withInput()->with('error', 'Gagal mengunggah foto direktur. Silakan coba lagi.');
                 }
                 $data['image'] = $newImage;

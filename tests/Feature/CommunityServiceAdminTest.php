@@ -19,7 +19,7 @@ class CommunityServiceAdminTest extends TestCase
         parent::setUp();
 
         // Jangan menulis berkas uji ke storage asli.
-        Storage::fake('uploads');
+        Storage::fake('public');
     }
 
     private function makeAdmin(): User
@@ -148,8 +148,8 @@ class CommunityServiceAdminTest extends TestCase
         $this->assertSame('published', $service->status);
         $this->assertSame('SMA Negeri 1 Sleman', $service->location);
         $this->assertSame('2027-01-15', $service->event_date->format('Y-m-d'));
-        $this->assertStringStartsWith('community-services/', $service->image);
-        Storage::disk('uploads')->assertExists($service->image);
+        $this->assertStringStartsWith('pengabdian/', $service->image);
+        Storage::disk('public')->assertExists($service->image);
     }
 
     public function test_slug_tetap_unik_bila_judul_sama_ditambahkan_dua_kali(): void
@@ -295,12 +295,12 @@ class CommunityServiceAdminTest extends TestCase
     public function test_edit_dengan_mengganti_gambar_menghapus_gambar_lama_yang_dikelola(): void
     {
         $admin = $this->makeAdmin();
-        Storage::disk('uploads')->put('community-services/gambar-lama.png', 'lama');
+        Storage::disk('public')->put('pengabdian/gambar-lama.png', 'lama');
 
         $service = $this->makeService([
             'title' => 'Kegiatan Ganti Gambar',
             'slug' => 'kegiatan-ganti-gambar',
-            'image' => 'community-services/gambar-lama.png',
+            'image' => 'pengabdian/gambar-lama.png',
         ]);
 
         $response = $this->actingAs($admin)->put(
@@ -314,10 +314,10 @@ class CommunityServiceAdminTest extends TestCase
         $response->assertRedirect(route('admin.pengabdian.index'));
         $service->refresh();
 
-        $this->assertStringStartsWith('community-services/', $service->image);
-        $this->assertNotSame('community-services/gambar-lama.png', $service->image);
-        Storage::disk('uploads')->assertExists($service->image);
-        Storage::disk('uploads')->assertMissing('community-services/gambar-lama.png');
+        $this->assertStringStartsWith('pengabdian/', $service->image);
+        $this->assertNotSame('pengabdian/gambar-lama.png', $service->image);
+        Storage::disk('public')->assertExists($service->image);
+        Storage::disk('public')->assertMissing('pengabdian/gambar-lama.png');
     }
 
     public function test_edit_tidak_menghapus_aset_gambar_bawaan(): void
@@ -339,7 +339,7 @@ class CommunityServiceAdminTest extends TestCase
 
         $service->refresh();
 
-        $this->assertStringStartsWith('community-services/', $service->image);
+        $this->assertStringStartsWith('pengabdian/', $service->image);
         $this->assertFileExists(public_path('assets/images/ks-edukasi-ibu-hamil.png'));
     }
 
@@ -371,11 +371,11 @@ class CommunityServiceAdminTest extends TestCase
     public function test_admin_dapat_menghapus_kegiatan_dan_gambarnya(): void
     {
         $admin = $this->makeAdmin();
-        Storage::disk('uploads')->put('community-services/hapus-saya.png', 'berkas');
+        Storage::disk('public')->put('pengabdian/hapus-saya.png', 'berkas');
         $service = $this->makeService([
             'title' => 'Kegiatan Akan Dihapus',
             'slug' => 'kegiatan-akan-dihapus',
-            'image' => 'community-services/hapus-saya.png',
+            'image' => 'pengabdian/hapus-saya.png',
         ]);
 
         $response = $this->actingAs($admin)->delete(route('admin.pengabdian.destroy', $service));
@@ -383,7 +383,7 @@ class CommunityServiceAdminTest extends TestCase
         $response->assertRedirect(route('admin.pengabdian.index'));
         $response->assertSessionHas('success', 'Data kegiatan pengabdian masyarakat berhasil dihapus.');
         $this->assertDatabaseMissing('community_services', ['id' => $service->id]);
-        Storage::disk('uploads')->assertMissing('community-services/hapus-saya.png');
+        Storage::disk('public')->assertMissing('pengabdian/hapus-saya.png');
     }
 
     public function test_hapus_kegiatan_dengan_gambar_bawaan_tidak_menghapus_aset_publik(): void

@@ -86,6 +86,7 @@ class PublicPageController extends Controller
             ->all();
 
         return view('public.berita.index', [
+            'profile' => InstitutionProfile::current(),
             'news' => $news,
         ]);
     }
@@ -132,6 +133,7 @@ class PublicPageController extends Controller
             ->all();
 
         return view('public.pengumuman', [
+            'profile' => InstitutionProfile::current(),
             'announcements' => $announcements,
         ]);
     }

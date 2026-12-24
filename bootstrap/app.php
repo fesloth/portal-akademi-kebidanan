@@ -22,6 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Pengguna yang sudah login dan membuka halaman login diarahkan ke dashboard.
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
+
+        // Vercel meneruskan permintaan melalui reverse proxy (X-Forwarded-Proto/Host).
+        // Mempercayai proxy membuat Laravel mendeteksi HTTPS dan IP klien dengan benar.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

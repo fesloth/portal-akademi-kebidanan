@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Concerns\ManagesUploads;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreCommunityServiceRequest;
 use App\Http\Requests\Admin\UpdateCommunityServiceRequest;
 use App\Models\CommunityService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Throwable;
@@ -19,6 +19,8 @@ use Throwable;
  */
 class CommunityServiceController extends Controller
 {
+    use ManagesUploads;
+
     /**
      * Jumlah baris per halaman pada tabel admin.
      */
@@ -96,12 +98,9 @@ class CommunityServiceController extends Controller
         $data = $request->safe()->except('image');
         $data['slug'] = $this->uniqueSlug($data['title']);
 
-        $path = $request->file('image')->store(
-            CommunityService::IMAGE_DIRECTORY,
-            CommunityService::IMAGE_DISK
-        );
+        $path = $this->storeUploadedImage($request->file('image'), CommunityService::IMAGE_DIRECTORY);
 
-        if ($path === false) {
+        if ($path === null) {
             return back()->withInput()->with('error', 'Gagal mengunggah foto kegiatan. Silakan coba lagi.');
         }
 
@@ -111,7 +110,7 @@ class CommunityServiceController extends Controller
             CommunityService::query()->create($data);
         } catch (Throwable $exception) {
             // Bersihkan berkas yang sudah terunggah bila penyimpanan data gagal.
-            Storage::disk(CommunityService::IMAGE_DISK)->delete($path);
+            $this->deleteUploadedImage($path, CommunityService::IMAGE_DIRECTORY);
             report($exception);
 
             return back()->withInput()->with('error', 'Gagal menyimpan data kegiatan. Silakan coba lagi.');
@@ -146,12 +145,9 @@ class CommunityServiceController extends Controller
         $newImage = null;
 
         if ($request->hasFile('image')) {
-            $newImage = $request->file('image')->store(
-                CommunityService::IMAGE_DIRECTORY,
-                CommunityService::IMAGE_DISK
-            );
+            $newImage = $this->storeUploadedImage($request->file('image'), CommunityService::IMAGE_DIRECTORY);
 
-            if ($newImage === false) {
+            if ($newImage === null) {
                 return back()->withInput()->with('error', 'Gagal mengunggah foto kegiatan. Silakan coba lagi.');
             }
 
@@ -162,21 +158,16 @@ class CommunityServiceController extends Controller
             $communityService->update($data);
         } catch (Throwable $exception) {
             if ($newImage !== null) {
-                Storage::disk(CommunityService::IMAGE_DISK)->delete($newImage);
+                $this->deleteUploadedImage($newImage, CommunityService::IMAGE_DIRECTORY);
             }
             report($exception);
 
             return back()->withInput()->with('error', 'Gagal memperbarui data kegiatan. Silakan coba lagi.');
         }
 
-        // Hapus gambar lama hanya jika tersimpan di disk uploads (bukan aset bawaan).
-        if (
-            $newImage !== null
-            && filled($oldImage)
-            && $oldImage !== $newImage
-            && Str::startsWith($oldImage, CommunityService::IMAGE_DIRECTORY.'/')
-        ) {
-            Storage::disk(CommunityService::IMAGE_DISK)->delete($oldImage);
+        // Hapus gambar lama hanya setelah data baru tersimpan dan hanya untuk gambar terkelola.
+        if ($newImage !== null && $oldImage !== $newImage) {
+            $this->deleteUploadedImage($oldImage, CommunityService::IMAGE_DIRECTORY);
         }
 
         return redirect()
@@ -201,9 +192,7 @@ class CommunityServiceController extends Controller
                 ->with('error', 'Gagal menghapus data kegiatan. Silakan coba lagi.');
         }
 
-        if (filled($image) && Str::startsWith($image, CommunityService::IMAGE_DIRECTORY.'/')) {
-            Storage::disk(CommunityService::IMAGE_DISK)->delete($image);
-        }
+        $this->deleteUploadedImage($image, CommunityService::IMAGE_DIRECTORY);
 
         return redirect()
             ->route('admin.pengabdian.index')

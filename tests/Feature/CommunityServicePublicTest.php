@@ -16,7 +16,7 @@ class CommunityServicePublicTest extends TestCase
         parent::setUp();
 
         // Unggahan gambar saat pengujian disimpan di disk palsu, bukan storage asli.
-        Storage::fake('uploads');
+        Storage::fake('public');
     }
 
     /**

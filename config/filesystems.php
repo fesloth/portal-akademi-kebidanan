@@ -13,6 +13,11 @@ return [
     |
     */
 
+    /*
+    | FILESYSTEM_DISK=public   -> gambar konten disimpan lokal (storage/app/public)
+    | FILESYSTEM_DISK=supabase -> gambar konten disimpan di Supabase Storage REST API
+    |                             (lihat config/supabase.php & ImageStorageService)
+    */
     'default' => env('FILESYSTEM_DISK', 'local'),
 
     /*
@@ -48,10 +53,9 @@ return [
         ],
 
         /*
-        | Disk unggahan konten (gambar kegiatan pengabdian masyarakat).
-        | Lokal: disimpan di storage/app/public dan diakses lewat /storage.
-        | Produksi (Vercel): set UPLOADS_DISK=s3 dan variabel SUPABASE_STORAGE_*
-        | agar berkas tersimpan persisten di Supabase Storage (S3-compatible).
+        | Disk legacy. Modul gambar kini memakai App\Services\Storage\ImageStorage
+        | (FILESYSTEM_DISK=public untuk lokal, FILESYSTEM_DISK=supabase untuk Supabase
+        | Storage REST API). Disk ini dipertahankan agar konfigurasi lama tetap aman.
         */
         'uploads' => env('UPLOADS_DISK', 'local') === 's3' ? [
             'driver' => 's3',

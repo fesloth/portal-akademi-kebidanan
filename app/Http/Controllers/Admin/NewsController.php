@@ -22,7 +22,7 @@ class NewsController extends Controller
 
     private const PER_PAGE = 6;
 
-    private const IMAGE_DIR = 'news';
+    private const IMAGE_DIR = 'berita';
 
     public function index(Request $request): View
     {
@@ -74,17 +74,22 @@ class NewsController extends Controller
         $data = $request->safe()->except(['image', 'remove_image']);
         $data['slug'] = SlugHelper::unique($data['title'], News::class, null, 'berita');
 
+        $newImage = null;
+
         try {
             if ($request->hasFile('image')) {
-                $path = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
-                if ($path === false) {
+                $newImage = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
+                if ($newImage === null) {
                     return back()->withInput()->with('error', 'Gagal mengunggah foto berita. Silakan coba lagi.');
                 }
-                $data['image'] = $path;
+                $data['image'] = $newImage;
             }
 
             News::query()->create($data);
         } catch (Throwable $exception) {
+            if ($newImage !== null) {
+                $this->deleteUploadedImage($newImage, self::IMAGE_DIR);
+            }
             report($exception);
 
             return back()->withInput()->with('error', 'Gagal menyimpan berita. Silakan coba lagi.');
@@ -110,7 +115,7 @@ class NewsController extends Controller
         try {
             if ($request->hasFile('image')) {
                 $newImage = $this->storeUploadedImage($request->file('image'), self::IMAGE_DIR);
-                if ($newImage === false) {
+                if ($newImage === null) {
                     return back()->withInput()->with('error', 'Gagal mengunggah foto berita. Silakan coba lagi.');
                 }
                 $data['image'] = $newImage;

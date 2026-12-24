@@ -23,7 +23,7 @@ class PortalContentTest extends TestCase
     {
         parent::setUp();
 
-        Storage::fake('uploads');
+        Storage::fake('public');
     }
 
     private function makeAdmin(): User
@@ -203,7 +203,7 @@ class PortalContentTest extends TestCase
 
         $news = News::query()->where('title', 'Berita Baru dari Admin')->firstOrFail();
         $this->assertSame('berita-baru-dari-admin', $news->slug);
-        Storage::disk('uploads')->assertExists($news->image);
+        Storage::disk('public')->assertExists($news->image);
 
         $this->get(route('admin.berita'))->assertOk()->assertSee('Berita Baru dari Admin');
 
@@ -225,7 +225,7 @@ class PortalContentTest extends TestCase
             ->assertRedirect(route('admin.berita'))
             ->assertSessionHas('success');
         $this->assertDatabaseMissing('news', ['id' => $news->id]);
-        Storage::disk('uploads')->assertMissing($news->image);
+        Storage::disk('public')->assertMissing($news->image);
     }
 
     public function test_validasi_form_berita_menolak_input_tidak_valid(): void
@@ -297,7 +297,7 @@ class PortalContentTest extends TestCase
         ])->assertRedirect(route('admin.program-studi'))->assertSessionHas('success');
 
         $program = StudyProgram::query()->where('name', 'D4 Kebidanan Terapan')->firstOrFail();
-        Storage::disk('uploads')->assertExists($program->image);
+        Storage::disk('public')->assertExists($program->image);
 
         $this->actingAs($admin)->put(route('admin.program-studi.update', $program), [
             'name' => 'D4 Kebidanan Terapan (Revisi)',
@@ -329,7 +329,7 @@ class PortalContentTest extends TestCase
         ])->assertRedirect(route('admin.fasilitas'))->assertSessionHas('success');
 
         $facility = Facility::query()->where('name', 'Ruang Diskusi Baru')->firstOrFail();
-        Storage::disk('uploads')->assertExists($facility->image);
+        Storage::disk('public')->assertExists($facility->image);
 
         $this->actingAs($admin)->put(route('admin.fasilitas.update', $facility), [
             'name' => 'Ruang Diskusi Baru (Revisi)',
@@ -376,7 +376,7 @@ class PortalContentTest extends TestCase
 
         $greeting = DirectorMessage::query()->firstOrFail();
         $this->assertSame('Direktur Baru', $greeting->name);
-        Storage::disk('uploads')->assertExists($greeting->image);
+        Storage::disk('public')->assertExists($greeting->image);
 
         $this->actingAs($admin)->put(route('admin.visi-misi.update'), [
             'vision' => 'Visi baru institusi yang cukup panjang untuk lolos validasi.',
