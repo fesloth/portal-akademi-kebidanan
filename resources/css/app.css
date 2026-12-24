@@ -1,0 +1,526 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+/*
+|--------------------------------------------------------------------------
+| Design System Warm Terracotta — AKBIS
+|--------------------------------------------------------------------------
+| Token utama:
+| Primary #B85C4B, Secondary #70483D, Accent #F3C6B8,
+| Background #FFF5EB, White #FFFFFF, Text #302520.
+| Heading Lora, body Poppins.
+| Token "light-*" dan "primary-terracotta" dipertahankan agar selaras
+| dengan prototipe di folder prototype/ saat dikonversi ke Blade nanti.
+*/
+@theme static {
+    /* Palet utama AKBIS */
+    --color-primary: #B85C4B;
+    --color-secondary: #70483D;
+    --color-accent: #F3C6B8;
+    --color-background: #FFF5EB;
+    --color-surface: #FFFFFF;
+    --color-text: #302520;
+    --color-terracotta-deep: #994435;
+    --color-terracotta-soft: #FFEDE9;
+    --color-peach-soft: #FFEDE8;
+    --color-warm-border: #EAE1D7;
+    --color-muted-brown: #645D56;
+
+    /* Token kompatibel prototipe */
+    --color-primary-terracotta: #B85C4B;
+    --color-secondary-warm-brown: #70483D;
+    --color-accent-peach: #F3C6B8;
+    --color-background-cream: #FFF5EB;
+    --color-surface-white: #FFFFFF;
+    --color-text-dark-brown: #302520;
+    --color-light-primary: #994435;
+    --color-light-on-primary: #FFFFFF;
+    --color-light-primary-container: #F3C6B8;
+    --color-light-on-primary-container: #3F0300;
+    --color-light-secondary: #70483D;
+    --color-light-on-secondary: #FFFFFF;
+    --color-light-secondary-container: #FFEDE8;
+    --color-light-on-secondary-container: #302520;
+    --color-light-surface: #FFF5EB;
+    --color-light-surface-container: #FFFFFF;
+    --color-light-surface-container-low: #F9EFE5;
+    --color-light-on-surface: #302520;
+    --color-light-on-surface-variant: #645D56;
+    --color-light-outline: #978F87;
+    --color-light-outline-variant: #EAE1D7;
+
+    /* Tipografi */
+    --font-display: 'Lora', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+    --font-headline: 'Lora', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+    --font-title: 'Lora', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+    --font-serif: 'Lora', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+    --font-body: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-label: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --text-display-lg: 48px;
+    --text-display-lg--line-height: 58px;
+    --text-display-lg--letter-spacing: -0.5px;
+    --text-display-lg--font-weight: 700;
+    --text-display-lg-mobile: 32px;
+    --text-display-lg-mobile--line-height: 40px;
+    --text-display-lg-mobile--letter-spacing: -0.25px;
+    --text-display-lg-mobile--font-weight: 700;
+    --text-headline-lg: 36px;
+    --text-headline-lg--line-height: 44px;
+    --text-headline-lg--letter-spacing: -0.25px;
+    --text-headline-lg--font-weight: 600;
+    --text-headline-lg-mobile: 28px;
+    --text-headline-lg-mobile--line-height: 36px;
+    --text-headline-lg-mobile--letter-spacing: -0.2px;
+    --text-headline-lg-mobile--font-weight: 600;
+    --text-headline-md: 26px;
+    --text-headline-md--line-height: 34px;
+    --text-headline-md--font-weight: 600;
+    --text-title-lg: 20px;
+    --text-title-lg--line-height: 28px;
+    --text-title-lg--font-weight: 600;
+    --text-title-md: 17px;
+    --text-title-md--line-height: 24px;
+    --text-title-md--font-weight: 600;
+    --text-body-lg: 16px;
+    --text-body-lg--line-height: 26px;
+    --text-body-lg--font-weight: 400;
+    --text-body-md: 14px;
+    --text-body-md--line-height: 22px;
+    --text-body-md--font-weight: 400;
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--letter-spacing: 0.1px;
+    --text-label-lg--font-weight: 600;
+    --text-label-sm: 12px;
+    --text-label-sm--line-height: 16px;
+    --text-label-sm--letter-spacing: 0.2px;
+    --text-label-sm--font-weight: 500;
+
+    /* Radius, spacing, bayangan, dan transisi */
+    --radius: 8px;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    --spacing-gutter-xs: 4px;
+    --spacing-gutter-sm: 8px;
+    --spacing-gutter-md: 16px;
+    --spacing-gutter-lg: 24px;
+    --spacing-gutter-xl: 32px;
+    --spacing-section-sm: 48px;
+    --spacing-section-md: 64px;
+    --spacing-section-lg: 80px;
+    --spacing-page-margin: 64px;
+    --spacing-target: 44px;
+
+    --shadow-card: 0 8px 28px rgba(48, 37, 32, 0.06);
+    --drop-shadow-card: 0 8px 28px rgba(48, 37, 32, 0.06);
+
+    --ease-state-change: ease-out;
+    --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+
+    /* Target responsif: mobile 360px dan desktop 1366px */
+    --breakpoint-mobile: 360px;
+    --breakpoint-desktop: 1366px;
+    --container-page: 1240px;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 112px;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    body {
+        background-color: var(--color-background);
+        color: var(--color-text);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-headline);
+        color: var(--color-text);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    /* Kontainer halaman: 24px di mobile, 64px di desktop (mengacu prototipe) */
+    .container-page {
+        width: 100%;
+        max-width: var(--container-page);
+        margin-inline: auto;
+        padding-inline: 24px;
+    }
+
+    @media (min-width: 1024px) {
+        .container-page {
+            padding-inline: 64px;
+        }
+    }
+
+    /*
+    | Ikon Lucide konsisten:
+    | topbar 16px, navigasi/tombol 18px, kartu 24px, ikon unggulan 32px.
+    | Gunakan pada elemen <i data-lucide="..." class="icon icon-card"></i>
+    | atau langsung pada <svg class="icon icon-card lucide ...">.
+    */
+    .icon {
+        display: inline-block;
+        flex-shrink: 0;
+        vertical-align: middle;
+        line-height: 0;
+        overflow: visible;
+    }
+
+    .icon-topbar {
+        width: 16px;
+        height: 16px;
+    }
+
+    .icon-nav,
+    .icon-button {
+        width: 18px;
+        height: 18px;
+    }
+
+    .icon-card {
+        width: 24px;
+        height: 24px;
+    }
+
+    .icon-feature {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* Tautan navigasi dengan indikator garis bawah aktif (mengikuti prototipe) */
+    .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        padding-bottom: 4px;
+        color: #302520;
+        transition: color 150ms ease-out;
+        white-space: nowrap;
+    }
+
+    .nav-link:hover {
+        color: #994435;
+    }
+
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 9999px;
+        background-color: #B85C4B;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .nav-link.is-active {
+        color: #994435;
+    }
+
+    .nav-link.is-active::after {
+        transform: scaleX(1);
+    }
+
+    /* Varian tautan navigasi di dalam menu mobile */
+    .nav-link-mobile {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        color: #302520;
+        transition: background-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    .nav-link-mobile:hover,
+    .nav-link-mobile.is-active {
+        background-color: #FFEDE8;
+        color: #994435;
+    }
+
+    .fade-enter {
+        animation: fadeIn 180ms ease-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    /* Perataan teks artikel detail berita */
+    .article-body p {
+        margin-bottom: 1rem;
+    }
+
+    .article-body p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+
+/* ===== Panel Administrator AKBIS (dari prototipe admin.css) ===== */
+/* Gaya khusus panel administrator AKBIS — mengikuti desain Stitch admin (Warm Terracotta) */
+
+/* Navigasi sidebar */
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #FFF5EB;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.admin-nav-link:hover { background-color: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+.admin-nav-link.is-active { background-color: #FFEDE8; color: #994435; font-weight: 600; }
+.admin-nav-link.is-active:hover { background-color: #FFEDE8; color: #994435; }
+.admin-nav-link:focus-visible { outline: 2px solid #F3C6B8; outline-offset: 2px; }
+
+/* Kartu & tabel */
+.admin-card {
+  background-color: #FFFFFF;
+  border: 1px solid #EAE1D7;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(48, 37, 32, 0.06);
+}
+.admin-table { width: 100%; border-collapse: collapse; text-align: left; }
+.admin-table thead th {
+  background-color: #FFF5EB;
+  color: #645D56;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 16px;
+  white-space: nowrap;
+  border-bottom: 1px solid #EAE1D7;
+}
+.admin-table tbody td {
+  padding: 12px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+  color: #302520;
+  border-bottom: 1px solid #F2E9DF;
+  vertical-align: middle;
+}
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+.admin-table tbody tr:hover { background-color: #FFFAF5; }
+
+/* Badge status */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.badge-published { background-color: #F3C6B8; color: #3F0300; }
+.badge-draft { background-color: #FFF5EB; color: #70483D; border: 1px solid #D9C7B8; }
+.badge-neutral { background-color: #FFEDE8; color: #70483D; }
+.badge-success { background-color: #E3F3E6; color: #1F5130; }
+.badge-priority { background-color: #F3C6B8; color: #3F0300; }
+
+/* Formulir */
+.form-label {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #302520;
+  margin-bottom: 6px;
+}
+.form-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #D9C7B8;
+  border-radius: 8px;
+  background-color: #FFF9F3;
+  color: #302520;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.form-input::placeholder { color: #8A7F76; }
+.form-input:focus { outline: none; border-color: #B85C4B; box-shadow: 0 0 0 3px rgba(243, 198, 184, 0.55); background-color: #FFFFFF; }
+.form-input.is-invalid { border-color: #B85C4B; background-color: #FFF5F2; }
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #994435;
+}
+.form-hint { margin-top: 6px; font-family: 'Poppins', sans-serif; font-size: 12px; color: #645D56; }
+
+/* Tombol */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background-color: #994435; color: #FFFFFF; box-shadow: 0 6px 18px rgba(153, 68, 53, 0.2); }
+.btn-primary:hover { background-color: #70483D; }
+.btn-outline { background-color: #FFFFFF; color: #994435; border: 1.5px solid #B85C4B; }
+.btn-outline:hover { background-color: #FFEDE8; }
+.btn-secondary { background-color: #70483D; color: #FFFFFF; }
+.btn-secondary:hover { background-color: #994435; }
+.btn-ghost { background-color: transparent; color: #302520; border: 1px solid #D9C7B8; }
+.btn-ghost:hover { background-color: #FFF5EB; }
+.btn-danger { background-color: #994435; color: #FFFFFF; }
+.btn-danger:hover { background-color: #7A2E21; }
+.btn-sm { min-height: 36px; padding: 6px 10px; font-size: 12px; line-height: 18px; border-radius: 6px; gap: 6px; }
+.btn-icon { min-height: 40px; min-width: 40px; padding: 8px; }
+
+/* Tautan aksi di dalam tabel */
+.table-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #EAE1D7;
+  background-color: #FFFFFF;
+  color: #302520;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+.table-action:hover { background-color: #FFF5EB; border-color: #B85C4B; color: #994435; }
+.table-action.is-danger { color: #994435; border-color: #F3C6B8; background-color: #FFF5F2; }
+.table-action.is-danger:hover { background-color: #994435; color: #FFFFFF; border-color: #994435; }
+
+/* Notifikasi toast */
+#toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 32px));
+}
+.admin-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #EAE1D7;
+  background-color: #FFFFFF;
+  box-shadow: 0 14px 36px rgba(48, 37, 32, 0.18);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+  color: #302520;
+  animation: toastIn 200ms ease-out;
+}
+.admin-toast.is-success { border-color: #B85C4B; background-color: #FFF5F2; }
+.admin-toast.is-error { border-color: #994435; background-color: #FFEDE8; }
+.admin-toast .icon { margin-top: 1px; color: #994435; }
+.admin-toast button { margin-left: auto; color: #645D56; flex-shrink: 0; }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Area unggah foto */
+.upload-zone {
+  border: 2px dashed #D9C7B8;
+  border-radius: 12px;
+  background-color: #FFF9F3;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+.upload-zone.is-dragover { border-color: #B85C4B; background-color: #FFEDE8; }
+
+/* Modal */
+.admin-modal-backdrop { background-color: rgba(48, 37, 32, 0.55); backdrop-filter: blur(2px); }
+
+/* Scrollbar tabel yang rapi */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll::-webkit-scrollbar { height: 8px; }
+.table-scroll::-webkit-scrollbar-thumb { background-color: #E3D5C8; border-radius: 9999px; }
